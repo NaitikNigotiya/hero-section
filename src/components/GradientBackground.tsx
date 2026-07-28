@@ -8,41 +8,73 @@ export const GradientBackground: React.FC = () => {
       <div 
         className="absolute inset-0"
         style={{
-          background: `radial-gradient(ellipse at 60% 40%, rgba(157,78,221,0.25), transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(255,46,99,0.20), transparent 55%)`,
+          background: `radial-gradient(ellipse at 50% 35%, rgba(255,46,99,0.22), transparent 65%), radial-gradient(ellipse at 80% 75%, rgba(157,78,221,0.20), transparent 60%), radial-gradient(ellipse at 15% 70%, rgba(0,229,255,0.12), transparent 55%)`,
         }}
       />
 
       {/* Moving Cyber Grid Lines Texture Overlay */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-30 animate-grid-move" />
+      <div className="absolute inset-0 bg-cyber-grid opacity-35 animate-grid-move" />
 
-      {/* Character Ambient Backglow (Neon Pink & Purple) */}
+      {/* Pulsing Floating Ambient Neon Pink Glow Orb */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 2, ease: "easeOut" }}
-        className="absolute top-1/4 right-[-5%] w-[700px] h-[700px] rounded-full blur-[140px] opacity-60"
+        animate={{
+          scale: [1, 1.25, 1],
+          opacity: [0.45, 0.75, 0.45],
+        }}
+        transition={{
+          duration: 7,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[750px] h-[750px] rounded-full blur-[150px]"
         style={{
-          background: "radial-gradient(circle, rgba(255,46,99,0.35) 0%, rgba(157,78,221,0.25) 50%, transparent 80%)",
+          background: "radial-gradient(circle, rgba(255,46,99,0.4) 0%, rgba(157,78,221,0.25) 50%, transparent 80%)",
         }}
       />
 
-      {/* Secondary Left Ambient Light */}
-      <div 
-        className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full blur-[160px] opacity-40"
+      {/* Pulsing Left Accent Cyan Orb */}
+      <motion.div
+        animate={{
+          y: [-20, 20, -20],
+          opacity: [0.25, 0.5, 0.25],
+        }}
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute top-[-10%] left-[-5%] w-[650px] h-[650px] rounded-full blur-[170px]"
         style={{
-          background: "radial-gradient(circle, rgba(157,78,221,0.35) 0%, rgba(10,10,15,0) 70%)",
+          background: "radial-gradient(circle, rgba(0,229,255,0.3) 0%, transparent 70%)",
+        }}
+      />
+
+      {/* Pulsing Right Purple Glow */}
+      <motion.div
+        animate={{
+          x: [20, -20, 20],
+          opacity: [0.3, 0.6, 0.3],
+        }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute bottom-[-10%] right-[-10%] w-[700px] h-[700px] rounded-full blur-[160px]"
+        style={{
+          background: "radial-gradient(circle, rgba(157,78,221,0.35) 0%, transparent 75%)",
         }}
       />
 
       {/* Vertical Futuristic Light Beams */}
-      <div className="absolute inset-0 opacity-15">
-        <div className="absolute left-[15%] top-0 w-[1px] h-full bg-gradient-to-b from-transparent via-[#FF2E63] to-transparent" />
-        <div className="absolute left-[45%] top-0 w-[1px] h-full bg-gradient-to-b from-transparent via-[#9D4EDD] to-transparent" />
-        <div className="absolute right-[20%] top-0 w-[1px] h-full bg-gradient-to-b from-transparent via-[#00E5FF] to-transparent" />
+      <div className="absolute inset-0 opacity-25">
+        <div className="absolute left-[15%] top-0 w-[1px] h-full bg-gradient-to-b from-transparent via-[#FF2E63] to-transparent shadow-[0_0_10px_#FF2E63]" />
+        <div className="absolute left-[50%] top-0 w-[1px] h-full bg-gradient-to-b from-transparent via-[#9D4EDD] to-transparent shadow-[0_0_10px_#9D4EDD]" />
+        <div className="absolute right-[18%] top-0 w-[1px] h-full bg-gradient-to-b from-transparent via-[#00E5FF] to-transparent shadow-[0_0_10px_#00E5FF]" />
       </div>
 
       {/* Subtle Noise Texture Overlay */}
-      <svg className="absolute inset-0 w-full h-full opacity-[0.035] mix-blend-overlay">
+      <svg className="absolute inset-0 w-full h-full opacity-[0.04] mix-blend-overlay">
         <filter id="noiseFilter">
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
         </filter>
