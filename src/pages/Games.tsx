@@ -1,16 +1,36 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Star, Filter, RefreshCw, Sparkles, Flame } from 'lucide-react';
+import { Search, Sparkles, Flame, ShieldAlert, RefreshCw } from 'lucide-react';
 
-import { RAWGGame } from '../types/rawg';
-import { searchGames, getTopGames, isRawgKeyAvailable } from '../services/rawgApi';
-import { MOCK_GAMES } from '../data/mockGames';
+import { IGDBGame } from '../types/igdb';
+import { searchGames } from '../services/igdbApi';
 import { useDebounce } from '../hooks/useDebounce';
 import { useGamesCacheStore } from '../store/useGamesCacheStore';
 import { useInfiniteScroll } from '../hooks/useInfiniteScroll';
 import { SectionHeading } from '../components/ui/SectionHeading';
-import { GlassCard } from '../components/ui/GlassCard';
-import { NeonButton } from '../components/ui/NeonButton';
+import { PageContainer } from '../components/ui/PageContainer';
+import { GameCard } from '../components/ui/GameCard';
+
+// IGDB genre & platform IDs
+const IGDB_GENRES = [
+  { id: 31, name: 'Adventure' },
+  { id: 14, name: 'Sport' },
+  { id: 5,  name: 'Shooter' },
+  { id: 12, name: 'RPG' },
+  { id: 11, name: 'Real Time Strategy' },
+  { id: 10, name: 'Racing' },
+  { id: 4,  name: 'Fighting' },
+  { id: 33, name: 'Arcade' },
+  { id: 8,  name: 'Platform' },
+  { id: 9,  name: 'Puzzle' },
+];
+
+const IGDB_PLATFORMS = [
+  { id: 6,   name: 'PC (Windows)' },
+  { id: 167, name: 'PlayStation 5' },
+  { id: 169, name: 'Xbox Series X|S' },
+  { id: 130, name: 'Nintendo Switch' },
+];
 
 export const Games: React.FC = () => {
   const navigate = useNavigate();
@@ -21,14 +41,16 @@ export const Games: React.FC = () => {
   const [platform, setPlatform] = useState('');
   const [ordering, setOrdering] = useState('-rating');
 
-  const [games, setGames] = useState<RAWGGame[]>([]);
-  const [page, setPage] = useState(1);
+  const [games, setGames] = useState<IGDBGame[]>([]);
+  const [offset, setOffset] = useState(0);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const { getCache, setCache } = useGamesCacheStore();
   const abortControllerRef = useRef<AbortController | null>(null);
+
+  const PAGE_SIZE = 20;
 
   const loadGamesData = useCallback(async (isNewSearch: boolean = false) => {
     if (abortControllerRef.current) {
@@ -38,17 +60,17 @@ export const Games: React.FC = () => {
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
-    const currentPage = isNewSearch ? 1 : page;
-    const cacheKey = `${debouncedSearch}_${genre}_${platform}_${ordering}_${currentPage}`;
+    const currentOffset = isNewSearch ? 0 : offset;
+    const cacheKey = `${debouncedSearch}_${genre}_${platform}_${ordering}_${currentOffset}`;
 
     const cached = getCache(cacheKey);
     if (cached) {
       if (isNewSearch) {
-        setGames(cached.results);
+        setGames(cached.games);
       } else {
-        setGames((prev) => [...prev, ...cached.results]);
+        setGames((prev) => [...prev, ...cached.games]);
       }
-      setHasMore(Boolean(cached.next));
+      setHasMore(cached.hasMore);
       setLoading(false);
       return;
     }
@@ -57,229 +79,193 @@ export const Games: React.FC = () => {
     setError(null);
 
     try {
-      if (!isRawgKeyAvailable() && !debouncedSearch && !genre) {
-        // Fallback to mock games if API key is missing
-        setGames(MOCK_GAMES);
-        setHasMore(false);
-        setLoading(false);
-        return;
-      }
+      const res = await searchGames(
+        debouncedSearch,
+        currentOffset,
+        PAGE_SIZE,
+        { genre, platform, ordering },
+        controller.signal
+      );
 
-      const res = await searchGames(debouncedSearch, currentPage, 20, { genre, platform, ordering }, controller.signal);
       setCache(cacheKey, res);
 
       if (isNewSearch) {
-        setGames(res.results || []);
+        setGames(res.games || []);
       } else {
-        setGames((prev) => [...prev, ...(res.results || [])]);
+        setGames((prev) => [...prev, ...(res.games || [])]);
       }
-      setHasMore(Boolean(res.next));
+      setHasMore(res.hasMore);
     } catch (err: any) {
       if (err.name !== 'AbortError') {
-        console.error('Error fetching games:', err);
-        setError('Failed to fetch game database. Check network connection or API key.');
-        if (isNewSearch) setGames(MOCK_GAMES);
+        console.error('Error fetching live IGDB games:', err);
+        setError(err.message || 'Failed to fetch games from IGDB. Please try again.');
+        if (isNewSearch) setGames([]);
       }
     } finally {
       setLoading(false);
     }
-  }, [debouncedSearch, genre, platform, ordering, page, getCache, setCache]);
+  }, [debouncedSearch, genre, platform, ordering, offset, getCache, setCache]);
 
-  // Handle search & filter changes
+  // Handle search & filter changes — reset to first page
   useEffect(() => {
-    setPage(1);
+    setOffset(0);
     loadGamesData(true);
   }, [debouncedSearch, genre, platform, ordering]);
 
-  // Infinite scroll trigger
+  // Load next page on scroll
   const handleLoadMore = () => {
-    if (!loading && hasMore) {
-      setPage((prev) => prev + 1);
+    if (!loading && hasMore && !error) {
+      setOffset((prev) => prev + PAGE_SIZE);
     }
   };
 
   useEffect(() => {
-    if (page > 1) {
+    if (offset > 0) {
       loadGamesData(false);
     }
-  }, [page]);
+  }, [offset]);
 
   useInfiniteScroll(handleLoadMore, hasMore, loading);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-[#F5F5FA] pt-28 pb-24 px-6 sm:px-8 max-w-7xl mx-auto">
-      
-      {/* Header */}
-      <SectionHeading
-        kicker="GAME LIBRARY"
-        title="Find Your Next Obsession"
-        subtitle="Search thousands of titles from RAWG's database, explore trailer previews & game specs."
-      />
+    <div className="min-h-screen bg-[#0A0A0F] text-[#F5F5FA] pt-28 pb-24">
+      <PageContainer>
 
-      {/* Sticky Search & Filter Bar */}
-      <div className="sticky top-20 z-40 mb-10 p-4 rounded-2xl bg-[#121218]/90 border border-[#FF2E63]/30 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
-        <div className="flex flex-col md:flex-row items-center gap-4">
-          
-          {/* Search Input */}
-          <div className="relative flex-1 w-full">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#8B8B9A]" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search any game... Valorant, GTA V, FIFA 25, Cyberpunk..."
-              className="w-full pl-12 pr-4 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-sm text-[#F5F5FA] placeholder-[#8B8B9A] focus:outline-none focus:border-[#FF2E63] focus:ring-1 focus:ring-[#FF2E63] transition-all font-mono"
-            />
-            {searchTerm && (
-              <button
-                onClick={() => setSearchTerm('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-[#8B8B9A] hover:text-white"
+        {/* Header */}
+        <SectionHeading
+          kicker="GAME LIBRARY"
+          title="Find Your Next Obsession"
+          subtitle="Search thousands of titles live from IGDB's database, explore cover art, genres & game specs."
+        />
+
+        {/* Sticky Search & Filter Bar */}
+        <div className="sticky top-20 z-40 mb-10 p-4 rounded-2xl bg-[#121218]/90 border border-[#FF2E63]/30 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
+          <div className="flex flex-col md:flex-row items-center gap-4">
+
+            {/* Search Input */}
+            <div className="relative flex-1 w-full">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#8B8B9A]" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search any game... Ghost of Tsushima, Zelda, Cyberpunk..."
+                className="w-full pl-12 pr-4 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-sm text-[#F5F5FA] placeholder-[#8B8B9A] focus:outline-none focus:border-[#FF2E63] focus:ring-1 focus:ring-[#FF2E63] transition-all font-mono"
+              />
+              {searchTerm && (
+                <button
+                  onClick={() => setSearchTerm('')}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-[#8B8B9A] hover:text-white"
+                >
+                  CLEAR
+                </button>
+              )}
+            </div>
+
+            {/* Filters */}
+            <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+              {/* Genre Selector */}
+              <select
+                value={genre}
+                onChange={(e) => setGenre(e.target.value)}
+                className="px-3.5 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-xs font-mono text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63]"
               >
-                CLEAR
-              </button>
-            )}
-          </div>
+                <option value="">All Genres</option>
+                {IGDB_GENRES.map((g) => (
+                  <option key={g.id} value={String(g.id)}>{g.name}</option>
+                ))}
+              </select>
 
-          {/* Filters */}
-          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-            {/* Genre Selector */}
-            <select
-              value={genre}
-              onChange={(e) => setGenre(e.target.value)}
-              className="px-3.5 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-xs font-mono text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63]"
-            >
-              <option value="">All Genres</option>
-              <option value="action">Action</option>
-              <option value="shooter">Shooter</option>
-              <option value="role-playing-games-rpg">RPG</option>
-              <option value="sports">Sports</option>
-              <option value="strategy">Strategy</option>
-              <option value="racing">Racing</option>
-            </select>
+              {/* Platform Selector */}
+              <select
+                value={platform}
+                onChange={(e) => setPlatform(e.target.value)}
+                className="px-3.5 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-xs font-mono text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63]"
+              >
+                <option value="">All Platforms</option>
+                {IGDB_PLATFORMS.map((p) => (
+                  <option key={p.id} value={String(p.id)}>{p.name}</option>
+                ))}
+              </select>
 
-            {/* Platform Selector */}
-            <select
-              value={platform}
-              onChange={(e) => setPlatform(e.target.value)}
-              className="px-3.5 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-xs font-mono text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63]"
-            >
-              <option value="">All Platforms</option>
-              <option value="4">PC (Windows)</option>
-              <option value="187">PlayStation 5</option>
-              <option value="1">Xbox Series X</option>
-            </select>
-
-            {/* Ordering Selector */}
-            <select
-              value={ordering}
-              onChange={(e) => setOrdering(e.target.value)}
-              className="px-3.5 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-xs font-mono text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63]"
-            >
-              <option value="-rating">Top Rated</option>
-              <option value="-released">New Releases</option>
-              <option value="name">Alphabetical</option>
-            </select>
+              {/* Ordering Selector */}
+              <select
+                value={ordering}
+                onChange={(e) => setOrdering(e.target.value)}
+                disabled={Boolean(debouncedSearch.trim())}
+                title={debouncedSearch.trim() ? 'Sort disabled during active text search' : ''}
+                className="px-3.5 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-xs font-mono text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63] disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <option value="-rating">Top Rated</option>
+                <option value="-released">New Releases</option>
+                <option value="name">Alphabetical</option>
+              </select>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Results Count & Notice */}
-      <div className="flex items-center justify-between mb-6 text-xs font-mono text-[#8B8B9A]">
-        <span>SHOWING {games.length} TITLES</span>
-        {!isRawgKeyAvailable() && (
-          <span className="text-[#00E5FF] flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5" /> Demo Mode (Add VITE_RAWG_API_KEY for live data)
+        {/* Results Count */}
+        <div className="flex items-center justify-between mb-6 text-xs font-mono text-[#8B8B9A]">
+          <span>
+            {debouncedSearch ? `SEARCH RESULTS FOR "${debouncedSearch.toUpperCase()}" (${games.length})` : `SHOWING ${games.length} TITLES`}
           </span>
-        )}
-      </div>
+          <span className="text-[#00E5FF] flex items-center gap-1">
+            <Sparkles className="w-3.5 h-3.5" /> Powered Live by IGDB
+          </span>
+        </div>
 
-      {/* Games Grid */}
-      {games.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {games.map((game) => (
-            <GlassCard
-              key={game.id}
-              glow="pink"
-              onClick={() => navigate(`/games/${game.id}`)}
-              className="p-0 overflow-hidden cursor-pointer flex flex-col justify-between"
+        {/* Error State */}
+        {error && !loading ? (
+          <div className="text-center py-20 p-8 rounded-2xl bg-[#121218] border border-[#FF2E63]/30 max-w-lg mx-auto">
+            <ShieldAlert className="w-12 h-12 text-[#FF2E63] mx-auto mb-4" />
+            <h3 className="font-display font-black text-xl text-white uppercase">Search Error</h3>
+            <p className="text-xs text-[#8B8B9A] mt-2 font-mono">{error}</p>
+            <button
+              onClick={() => loadGamesData(true)}
+              className="mt-6 px-6 py-2.5 rounded-full bg-[#FF2E63] text-white text-xs font-subheading font-bold uppercase tracking-wider"
             >
-              <div className="relative h-56 w-full overflow-hidden">
-                <img
-                  src={game.background_image || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80'}
-                  alt={game.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121218] via-transparent to-transparent" />
-                
-                {/* Metacritic Badge */}
-                {game.metacritic && (
-                  <span className={`absolute top-3 right-3 px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
-                    game.metacritic >= 80 ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/40'
-                  }`}>
-                    {game.metacritic} META
-                  </span>
-                )}
-              </div>
+              RETRY SEARCH
+            </button>
+          </div>
+        ) : games.length > 0 ? (
+          /* Games Grid */
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {games.map((game) => (
+              <GameCard key={game.id} game={game} />
+            ))}
+          </div>
+        ) : loading ? (
+          /* Loading Skeletons */
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[...Array(8)].map((_, i) => (
+              <div key={i} className="h-96 rounded-2xl bg-[#121218] border border-white/10 animate-pulse" />
+            ))}
+          </div>
+        ) : (
+          /* Empty Search Results */
+          <div className="text-center py-20 p-8 rounded-2xl bg-[#121218] border border-[#FF2E63]/30 max-w-lg mx-auto">
+            <Flame className="w-12 h-12 text-[#FF2E63] mx-auto mb-4 animate-bounce" />
+            <h3 className="font-display font-black text-xl text-white uppercase">No Games Found</h3>
+            <p className="text-xs text-[#8B8B9A] mt-2 font-mono">
+              {searchTerm ? `No titles matched "${searchTerm}". Try another search term or reset filters.` : 'No games match the selected filters.'}
+            </p>
+            <button
+              onClick={() => { setSearchTerm(''); setGenre(''); setPlatform(''); }}
+              className="mt-6 px-6 py-2.5 rounded-full bg-[#FF2E63] text-white text-xs font-subheading font-bold uppercase tracking-wider"
+            >
+              RESET ALL FILTERS
+            </button>
+          </div>
+        )}
 
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#8B8B9A] mb-1">
-                    <span>{game.released?.substring(0, 4) || '2024'}</span>
-                    <div className="flex items-center gap-1 text-[#FF2E63] font-bold">
-                      <Star className="w-3.5 h-3.5 fill-current" />
-                      <span>{game.rating || 4.5}</span>
-                    </div>
-                  </div>
+        {/* Infinite Scroll Loader */}
+        {loading && games.length > 0 && (
+          <div className="mt-12 text-center text-xs font-mono text-[#FF2E63] flex items-center justify-center gap-2">
+            <RefreshCw className="w-4 h-4 animate-spin" /> FETCHING MORE TITLES...
+          </div>
+        )}
 
-                  <h3 className="font-display font-bold text-base text-white uppercase tracking-wide group-hover:text-[#FF2E63] transition-colors line-clamp-1">
-                    {game.name}
-                  </h3>
-
-                  <div className="flex flex-wrap gap-1.5 mt-3">
-                    {game.genres?.slice(0, 2).map((g) => (
-                      <span key={g.id} className="px-2 py-0.5 rounded bg-[#1A1A22] border border-white/10 text-[10px] font-mono text-[#8B8B9A]">
-                        {g.name}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#00E5FF]">
-                  <span>PLAY AT ARENA</span>
-                  <span>VIEW DETAILS →</span>
-                </div>
-              </div>
-            </GlassCard>
-          ))}
-        </div>
-      ) : loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[...Array(8)].map((_, i) => (
-            <div key={i} className="h-80 rounded-2xl bg-[#121218] border border-white/10 animate-pulse" />
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-20 p-8 rounded-2xl bg-[#121218] border border-[#FF2E63]/30 max-w-lg mx-auto">
-          <Flame className="w-12 h-12 text-[#FF2E63] mx-auto mb-4 animate-bounce" />
-          <h3 className="font-display font-black text-xl text-white uppercase">No Games Found</h3>
-          <p className="text-xs text-[#8B8B9A] mt-2 font-mono">
-            No titles matched "{searchTerm}". Try clearing your search or picking another genre.
-          </p>
-          <button
-            onClick={() => { setSearchTerm(''); setGenre(''); setPlatform(''); }}
-            className="mt-6 px-6 py-2.5 rounded-full bg-[#FF2E63] text-white text-xs font-subheading font-bold uppercase tracking-wider"
-          >
-            RESET ALL FILTERS
-          </button>
-        </div>
-      )}
-
-      {/* Loading indicator for infinite scroll */}
-      {loading && games.length > 0 && (
-        <div className="mt-12 text-center text-xs font-mono text-[#FF2E63] flex items-center justify-center gap-2">
-          <RefreshCw className="w-4 h-4 animate-spin" /> FETCHING MORE TITLES...
-        </div>
-      )}
+      </PageContainer>
     </div>
   );
 };

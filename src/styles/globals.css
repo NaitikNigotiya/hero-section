@@ -170,3 +170,18 @@
   }
 }
 
+/* PWA / Mobile Safe Area Support */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Mobile hero character image — prevent overflow bleed */
+@media (max-width: 1023px) {
+  #top {
+    overflow-x: hidden;
+  }
+}
+

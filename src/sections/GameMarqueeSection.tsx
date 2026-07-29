@@ -4,7 +4,7 @@ import { ExternalLink, Sparkles, Trophy } from 'lucide-react';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { NeonButton } from '../components/ui/NeonButton';
 import { HorizontalGameCard, GameMarqueeItem } from '../components/ui/HorizontalGameCard';
-import { getPopularGames, getTopRatedGames } from '../services/rawgApi';
+import { getPopularGames, getTopRatedGames, toStarRating } from '../services/igdbApi';
 import { FULL_LIBRARY_MARQUEE, TOP_RATED_MARQUEE } from '../data/marqueeGamesData';
 
 export const GameMarqueeSection: React.FC = () => {
@@ -31,8 +31,8 @@ export const GameMarqueeSection: React.FC = () => {
             slug: g.slug,
             title: g.name,
             genre: g.genres?.[0]?.name || 'ACTION',
-            rating: g.rating || 4.5,
-            image: g.background_image,
+            rating: toStarRating(g.rating) || 4.5,
+            image: g.cover_url || undefined,
           }));
           setRow1Games(mappedRow1);
         }
@@ -43,9 +43,9 @@ export const GameMarqueeSection: React.FC = () => {
             slug: g.slug,
             title: g.name,
             genre: g.genres?.[0]?.name || 'ESPORTS',
-            rating: g.rating || 4.8,
+            rating: toStarRating(g.rating) || 4.8,
             rank: idx + 1,
-            image: g.background_image,
+            image: g.cover_url || undefined,
           }));
           setRow2Games(mappedRow2);
         }
@@ -80,7 +80,7 @@ export const GameMarqueeSection: React.FC = () => {
       {/* MARQUEE WRAPPER WITH EDGE MASK FADE */}
       <div className="relative w-full space-y-4 my-6 marquee-mask overflow-hidden py-2">
         
-        {/* ROW 1: FULL LIBRARY (Scrolls LEFT, Real RAWG Poster Art) */}
+        {/* ROW 1: FULL LIBRARY (Scrolls LEFT, Real IGDB Poster Art) */}
         <div className="relative w-full overflow-hidden marquee-row group">
           <div className="animate-marquee-left flex gap-5 py-1">
             {row1Items.map((game, idx) => (

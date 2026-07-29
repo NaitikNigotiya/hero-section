@@ -17,34 +17,28 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, hash?: string) => {
-    e.preventDefault();
     setMobileMenuOpen(false);
 
-    if (location.pathname !== '/') {
-      navigate('/', { replace: false });
-      setTimeout(() => {
-        if (hash) {
+    if (hash) {
+      e.preventDefault();
+      if (location.pathname !== '/') {
+        navigate('/', { replace: false });
+        setTimeout(() => {
           const elem = document.querySelector(hash);
           if (elem) elem.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }, 150);
-    } else {
-      if (hash) {
+        }, 150);
+      } else {
         const elem = document.querySelector(hash);
         if (elem) elem.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
   };
 
   const navLinks = [
     { label: 'HOME', hash: '#top', path: '/', isHome: true },
-    { label: 'STATIONS', hash: '#stations', isAnchor: true },
-    { label: 'GAMES', path: '/games', isAnchor: false },
     { label: 'GALLERY', path: '/gallery', isAnchor: false },
+    { label: 'GAMES', path: '/games', isAnchor: false },
+    { label: 'STATIONS', hash: '#stations', isAnchor: true },
     { label: 'REVIEWS', path: '/reviews', isAnchor: false },
   ];
 
@@ -70,7 +64,7 @@ export const Navbar: React.FC = () => {
         <nav className="hidden lg:flex items-center gap-8 text-xs font-mono font-bold tracking-[0.18em] uppercase text-[#8B8B9A]">
           {navLinks.map((link) => {
             const isHomeActive = link.isHome && location.pathname === '/' && (!location.hash || location.hash === '#top');
-            const isRouteActive = !link.isAnchor && !link.isHome && location.pathname === link.path;
+            const isRouteActive = !link.isHome && !link.isAnchor && location.pathname === link.path;
             const isActive = isHomeActive || isRouteActive;
 
             if (link.isAnchor || link.isHome) {

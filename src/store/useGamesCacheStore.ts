@@ -1,10 +1,10 @@
 import { create } from 'zustand';
-import { RAWGGame, RAWGResponse } from '../types/rawg';
+import { IGDBGame, IGDBSearchResponse } from '../types/igdb';
 
 interface GamesCacheState {
-  cache: Record<string, RAWGResponse<RAWGGame>>;
-  getCache: (key: string) => RAWGResponse<RAWGGame> | undefined;
-  setCache: (key: string, data: RAWGResponse<RAWGGame>) => void;
+  cache: Record<string, IGDBSearchResponse>;
+  getCache: (key: string) => IGDBSearchResponse | undefined;
+  setCache: (key: string, data: IGDBSearchResponse) => void;
 }
 
 export const useGamesCacheStore = create<GamesCacheState>((set, get) => ({

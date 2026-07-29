@@ -17,11 +17,10 @@ import { PRICING_PLANS } from '../data/mockPricing';
 import { GALLERY_ITEMS } from '../data/mockGallery';
 import { MOCK_REVIEWS } from '../data/mockReviews';
 import { MOCK_GAMES } from '../data/mockGames';
-import { getTopGames } from '../services/rawgApi';
-import { RAWGGame } from '../types/rawg';
 import { useBookingStore } from '../store/useBookingStore';
 import { useUIStore } from '../store/useUIStore';
 import { GameMarqueeSection } from '../sections/GameMarqueeSection';
+import { InsideArenaSection, StationItem } from '../sections/InsideArenaSection';
 
 export const Home: React.FC = () => {
   const parallax = useMouseParallax(0.025);
@@ -29,24 +28,7 @@ export const Home: React.FC = () => {
   const setPreselectedPlan = useBookingStore((state) => state.setPreselectedPlan);
   const openTournamentModal = useUIStore((state) => state.openTournamentModal);
 
-  const [marqueeGames, setMarqueeGames] = useState<RAWGGame[]>(MOCK_GAMES);
-  const [loadingGames, setLoadingGames] = useState(true);
   const [tourModalOpen, setTourModalOpen] = useState(false);
-
-  // Fetch top games for marquee preview
-  useEffect(() => {
-    let isMounted = true;
-    getTopGames(10).then((games) => {
-      if (isMounted && games && games.length > 0) {
-        setMarqueeGames(games);
-      }
-      if (isMounted) setLoadingGames(false);
-    }).catch(() => {
-      if (isMounted) setLoadingGames(false);
-    });
-
-    return () => { isMounted = false; };
-  }, []);
 
   // Compute live open status
   const isOpenNow = () => {
@@ -54,12 +36,95 @@ export const Home: React.FC = () => {
     return hour >= 10 || hour < 2; // Open 10 AM to 2 AM
   };
 
+  const insideArenaItems: StationItem[] = [
+    {
+      id: 'inside-1',
+      category: 'RIGS & SPECS',
+      title: 'Esports Battle Rigs',
+      desc: 'RTX 4080 GPUs, 240Hz ZOWIE monitors & custom mechanical keyboards built for zero-latency competition.',
+      image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
+      stats: '24 Rigs • 240Hz'
+    },
+    {
+      id: 'inside-2',
+      category: 'VR ZONE',
+      title: '10x10ft VR Arena Pods',
+      desc: 'Untethered Meta Quest 3 free-roam pods for physical squad tactical shooters and full-body immersion.',
+      image: 'https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?auto=format&fit=crop&w=800&q=80',
+      stats: '4 Pods • Meta Quest 3'
+    },
+    {
+      id: 'inside-3',
+      category: 'CONSOLES',
+      title: '4K OLED Couch Suites',
+      desc: '65" 4K OLED screens with plush recliner couches for FIFA 25, Tekken 8, and couch co-op tournaments.',
+      image: 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80',
+      stats: '6 Suites • DualSense'
+    },
+    {
+      id: 'inside-4',
+      category: 'CAFE & BAR',
+      title: 'Cyber Bar & Nitro Brews',
+      desc: 'High-caffeine cold brews, Overclock energy infusions, smash burgers & pizzas delivered directly to your rig desk.',
+      image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80',
+      stats: 'In-Desk Ordering'
+    },
+    {
+      id: 'inside-5',
+      category: 'SQUAD LAN',
+      title: 'LAN Squad Soundproof Pod',
+      desc: '5 synchronized side-by-side rigs in a sound-isolated glass room built for competitive team scrims.',
+      image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80',
+      stats: '5 Rigs • Glass Pod'
+    },
+    {
+      id: 'inside-6',
+      category: 'SIMULATORS',
+      title: 'Racing Simulator Cockpit',
+      desc: 'Direct-drive force feedback wheel, load-cell pedals & 49" ultrawide curved racing cockpit setup.',
+      image: 'https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=800&q=80',
+      stats: 'Direct Drive • 49" Ultrawide'
+    },
+    {
+      id: 'inside-7',
+      category: 'TOURNAMENTS',
+      title: 'Esports Championship Arena',
+      desc: 'Main stage with LED broadcast wall, spectator seating & caster desk for weekend LAN cups.',
+      image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80',
+      stats: 'Main Stage • 4K Stream'
+    },
+    {
+      id: 'inside-8',
+      category: 'STREAMING',
+      title: 'Streamer & Creator Studio',
+      desc: 'Acoustically treated booth equipped with Shure SM7B mics, dual PC streaming rigs & Elgato Key Lights.',
+      image: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=800&q=80',
+      stats: 'Dual PC • 4K Camera'
+    },
+    {
+      id: 'inside-9',
+      category: 'RETRO & BAR',
+      title: 'Retro Arcade & Pool Lounge',
+      desc: 'Full-size tournament pool table, retro arcade cabinets & ambient neon bar seating for squad chillouts.',
+      image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80',
+      stats: 'Pool Table • Arcade'
+    },
+    {
+      id: 'inside-10',
+      category: 'VIP LOUNGE',
+      title: 'VIP Squad Penthouse',
+      desc: 'Exclusive private lounge suite with custom food service, 75" screens & private gaming stations.',
+      image: 'https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=800&q=80',
+      stats: 'Private Suite • Dedicated Host'
+    }
+  ];
+
   return (
     <div className="relative min-h-screen bg-[#0A0A0F] text-[#F5F5FA] overflow-x-hidden">
 
       {/* 
         ========================================================
-        SECTION 0: ANIMATED CHARACTER HERO WITH LEFT & RIGHT BLOCKS
+        1. HERO SECTION (id="top")
         ========================================================
       */}
       <section id="top" className="relative w-full flex flex-col justify-between pt-24 pb-0 px-4 sm:px-8 max-w-[1600px] mx-auto overflow-hidden z-10">
@@ -70,19 +135,94 @@ export const Home: React.FC = () => {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#121218]/90 border border-[#FF2E63]/40 text-xs font-mono tracking-widest text-[#F5F5FA] uppercase shadow-[0_0_20px_rgba(255,46,99,0.3)] backdrop-blur-md"
+            className="inline-flex items-center gap-1.5 sm:gap-2.5 px-3 sm:px-5 py-2 rounded-full bg-[#121218]/90 border border-[#FF2E63]/40 text-[10px] sm:text-xs font-mono tracking-widest text-[#F5F5FA] uppercase shadow-[0_0_20px_rgba(255,46,99,0.3)] backdrop-blur-md"
           >
-            <span className="w-2 h-2 rounded-full bg-[#FF2E63] shadow-[0_0_8px_#FF2E63] animate-pulse" />
-            <span>CYBERZONE GAMING CAFE</span>
+            <span className="w-2 h-2 rounded-full bg-[#FF2E63] shadow-[0_0_8px_#FF2E63] animate-pulse shrink-0" />
+            <span className="hidden xs:inline">CYBERZONE GAMING CAFE</span>
+            <span className="xs:hidden">CYBERZONE</span>
             <span className="text-[#8B8B9A]">•</span>
             <span className="text-[#00E5FF] font-semibold">GAME BEYOND REALITY</span>
           </motion.div>
         </div>
 
-        {/* HERO VIEWPORT CONTAINER */}
-        <div className="relative w-full flex-1 flex flex-col lg:flex-row justify-between items-center min-h-[500px] lg:min-h-[580px]">
+        {/* MOBILE HERO */}
+        <div className="flex lg:hidden flex-col items-center gap-6 pt-6 pb-8">
+          <div className="relative w-full flex items-center justify-center overflow-hidden pointer-events-none select-none">
+            <motion.span
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display font-black tracking-tighter text-[#F5F5FA]/20 leading-none uppercase text-center whitespace-nowrap absolute"
+              style={{ fontSize: "clamp(3rem, 22vw, 6rem)" }}
+              aria-hidden="true"
+            >
+              METAVERSE
+            </motion.span>
 
-          {/* LAYER 1: Massive Background Text "METAVERSE" */}
+            <motion.div
+              initial={{ opacity: 0, y: 40, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 1.2, delay: 0.1, ease: "easeOut" }}
+              className="relative w-[280px] xs:w-[320px] sm:w-[380px] z-10"
+            >
+              <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[80%] h-[70%] rounded-full bg-[#FF2E63]/30 blur-[80px] -z-10" />
+              <img
+                src="/character.png"
+                alt="CyberZone Esports Character"
+                className="w-full h-auto object-contain filter drop-shadow-[0_15px_40px_rgba(255,46,99,0.5)]"
+              />
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="w-full max-w-sm flex flex-col gap-3 text-center items-center px-2"
+          >
+            <div>
+              <span className="text-[11px] font-mono text-[#FF2E63] uppercase tracking-widest block font-bold">
+                PREMIUM GAMING CAFE
+              </span>
+              <h2 className="font-display font-black text-3xl xs:text-4xl text-white uppercase tracking-tight leading-none mt-1 text-glow-pink">
+                ENTER THE<br />ARENA
+              </h2>
+            </div>
+
+            <p className="text-xs text-[#8B8B9A] font-sans leading-relaxed max-w-[280px]">
+              High-end RTX PCs, PlayStation 5, high-speed internet, and esports-ready setups.
+            </p>
+
+            <ul className="flex flex-col gap-1.5 text-xs font-mono text-white w-fit">
+              <li className="flex items-center gap-2 text-[#F5F5FA]">
+                <Check className="w-3.5 h-3.5 text-[#FF2E63] shrink-0" />
+                <span>120+ Games</span>
+              </li>
+              <li className="flex items-center gap-2 text-[#F5F5FA]">
+                <Check className="w-3.5 h-3.5 text-[#FF2E63] shrink-0" />
+                <span>RTX Gaming PCs</span>
+              </li>
+              <li className="flex items-center gap-2 text-[#F5F5FA]">
+                <Check className="w-3.5 h-3.5 text-[#FF2E63] shrink-0" />
+                <span>PS5 Stations</span>
+              </li>
+            </ul>
+
+            <div className="flex flex-col xs:flex-row gap-3 w-full justify-center pt-1">
+              <NeonButton variant="primary" className="text-xs py-2.5 px-5 w-full xs:w-auto" icon={<ArrowRight className="w-3.5 h-3.5" />} onClick={() => navigate('/booking')}>
+                RESERVE YOUR SLOT
+              </NeonButton>
+              <NeonButton variant="outline" className="text-xs py-2.5 px-5 w-full xs:w-auto border-[#00E5FF]/50 text-[#00E5FF] hover:bg-[#00E5FF]/10" icon={<Play className="w-3.5 h-3.5 fill-current text-[#00E5FF]" />} onClick={() => setTourModalOpen(true)}>
+                WATCH TOUR
+              </NeonButton>
+            </div>
+          </motion.div>
+
+        </div>
+
+        {/* DESKTOP HERO */}
+        <div className="relative hidden lg:flex w-full flex-1 flex-row justify-between items-center min-h-[500px] lg:min-h-[580px]">
+
           <div className="absolute inset-0 flex items-start justify-center pt-6 sm:pt-8 lg:pt-10 pointer-events-none select-none z-0 overflow-hidden">
             <motion.h1
               initial={{ opacity: 0, scale: 0.85 }}
@@ -97,7 +237,6 @@ export const Home: React.FC = () => {
             </motion.h1>
           </div>
 
-          {/* LAYER 2: Centered Overlapping Cyber Character Image */}
           <div className="absolute inset-0 flex items-end justify-center pointer-events-none z-10 overflow-visible">
             <motion.div
               style={{
@@ -119,7 +258,6 @@ export const Home: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* LAYER 3 - LEFT SIDE BLOCK: "ENTER THE ARENA" */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -161,7 +299,6 @@ export const Home: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* LAYER 3 - RIGHT SIDE BLOCK: "TAKE A TOUR" */}
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -197,7 +334,24 @@ export const Home: React.FC = () => {
 
       {/* 
         ========================================================
-        SECTION 1: HARDWARE ARSENAL (id="stations")
+        2. INSIDE CYBERZONE CAFE/GALLERY 3D CAROUSEL SECTION (id="inside-arena")
+        ========================================================
+      */}
+      <InsideArenaSection
+        items={insideArenaItems}
+        onOpenTourModal={() => setTourModalOpen(true)}
+      />
+
+      {/* 
+        ========================================================
+        3. GAMES SECTION (id="games")
+        ========================================================
+      */}
+      <GameMarqueeSection />
+
+      {/* 
+        ========================================================
+        4. HARDWARE ARSENAL STATIONS SECTION (id="stations")
         ========================================================
       */}
       <section id="stations" className="py-20 px-6 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
@@ -356,53 +510,7 @@ export const Home: React.FC = () => {
 
       {/* 
         ========================================================
-        SECTION 2: 2-ROW CONTINUOUS AUTOMATED GAME MARQUEE (id="games")
-        ========================================================
-      */}
-      <GameMarqueeSection />
-
-      {/* 
-        ========================================================
-        SECTION 5: GALLERY PREVIEW (id="gallery-preview")
-        ========================================================
-      */}
-      <section id="gallery-preview" className="py-24 px-6 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
-        <SectionHeading
-          kicker="INSIDE THE ARENA"
-          title="Take A Look Around"
-          subtitle="Explore the futuristic neon aesthetic, custom rigs, private lounges and community atmosphere."
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {GALLERY_ITEMS.slice(0, 4).map((item) => (
-            <div
-              key={item.id}
-              onClick={() => navigate('/gallery')}
-              className="relative h-64 rounded-2xl overflow-hidden group cursor-pointer border border-white/10 hover:border-[#FF2E63] transition-all duration-300 shadow-xl"
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] via-[#0A0A0F]/30 to-transparent p-5 flex flex-col justify-end">
-                <span className="text-[10px] font-mono text-[#00E5FF] uppercase">{item.category}</span>
-                <h4 className="font-display font-bold text-base text-white uppercase">{item.title}</h4>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 flex justify-center">
-          <NeonButton variant="outline" icon={<ArrowRight className="w-4 h-4" />} onClick={() => navigate('/gallery')}>
-            SEE FULL PHOTO GALLERY
-          </NeonButton>
-        </div>
-      </section>
-
-      {/* 
-        ========================================================
-        SECTION 6: REVIEWS PREVIEW (id="reviews-preview")
+        5. COMMUNITY REVIEWS SECTION (id="reviews-preview")
         ========================================================
       */}
       <section id="reviews-preview" className="py-24 px-6 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
@@ -429,7 +537,7 @@ export const Home: React.FC = () => {
               <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
                 <img src={review.avatar} alt={review.name} className="w-9 h-9 rounded-full object-cover border border-[#FF2E63]" />
                 <div>
-                  <h5 className="font-display font-bold text-xs text-white uppercase">{review.name}</h5>
+                  <h5 className="font-display font-bold text-xs text-[#F5F5FA] uppercase">{review.name}</h5>
                   <span className="text-[10px] font-mono text-[#8B8B9A] block">{review.gameTag}</span>
                 </div>
               </div>
@@ -446,7 +554,7 @@ export const Home: React.FC = () => {
 
       {/* 
         ========================================================
-        SECTION 7: CAFE & SNACKS (id="cafe")
+        6. CAFE & SNACKS MENU (id="cafe")
         ========================================================
       */}
       <section id="cafe" className="py-20 px-6 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
@@ -482,7 +590,7 @@ export const Home: React.FC = () => {
 
       {/* 
         ========================================================
-        SECTION 8: LOCATION & HOURS (id="visit")
+        7. LOCATION & HOURS SECTION (id="visit")
         ========================================================
       */}
       <section id="visit" className="py-24 px-6 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
@@ -492,7 +600,6 @@ export const Home: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Left Info Panel */}
           <GlassCard glow="cyan" className="flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#121218] border border-[#00E5FF]/40 text-xs font-mono text-[#00E5FF] mb-6">
@@ -541,7 +648,6 @@ export const Home: React.FC = () => {
             </div>
           </GlassCard>
 
-          {/* Right Map Placeholder graphic */}
           <div className="relative rounded-2xl overflow-hidden border border-[#00E5FF]/40 shadow-[0_0_30px_rgba(0,229,255,0.2)] bg-[#121218] min-h-[350px] flex items-center justify-center p-8 text-center">
             <div className="absolute inset-0 bg-cyber-grid opacity-30" />
             <div className="relative z-10">
@@ -567,7 +673,7 @@ export const Home: React.FC = () => {
 
       {/* 
         ========================================================
-        SECTION 9: FINAL CTA BANNER (id="cta-final")
+        8. FINAL CTA BANNER (id="cta-final")
         ========================================================
       */}
       <section id="cta-final" className="py-20 px-6 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
@@ -616,6 +722,7 @@ export const Home: React.FC = () => {
           </div>
         </div>
       </Modal>
+
     </div>
   );
 };

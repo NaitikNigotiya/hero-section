@@ -7,6 +7,7 @@ export interface GlassCardProps {
   glow?: 'pink' | 'purple' | 'cyan' | 'none';
   hoverTilt?: boolean;
   cornerBrackets?: boolean;
+  id?: string;
   onClick?: () => void;
 }
 
@@ -16,6 +17,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   glow = 'pink',
   hoverTilt = true,
   cornerBrackets = true,
+  id,
   onClick,
 }) => {
   const [rotateX, setRotateX] = useState(0);
@@ -43,6 +45,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
 
   return (
     <motion.div
+      id={id}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
