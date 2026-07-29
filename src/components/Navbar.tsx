@@ -38,7 +38,7 @@ export const Navbar: React.FC = () => {
     { label: 'HOME', hash: '#top', path: '/', isHome: true },
     { label: 'GALLERY', path: '/gallery', isAnchor: false },
     { label: 'GAMES', path: '/games', isAnchor: false },
-    { label: 'STATIONS', hash: '#stations', isAnchor: true },
+    { label: 'STATIONS', path: '/stations', isAnchor: false },
     { label: 'REVIEWS', path: '/reviews', isAnchor: false },
   ];
 

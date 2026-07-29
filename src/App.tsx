@@ -13,6 +13,8 @@ import { GradientBackground } from './components/GradientBackground';
 import { Home } from './pages/Home';
 import { Games } from './pages/Games';
 import { GameDetail } from './pages/GameDetail';
+import { Stations } from './pages/Stations';
+import { StationDetail } from './pages/StationDetail';
 import { Gallery } from './pages/Gallery';
 import { Booking } from './pages/Booking';
 import { Reviews } from './pages/Reviews';
@@ -46,6 +48,22 @@ const AnimatedRoutes: React.FC = () => {
           element={
             <PageTransition>
               <GameDetail />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/stations"
+          element={
+            <PageTransition>
+              <Stations />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/stations/:id"
+          element={
+            <PageTransition>
+              <StationDetail />
             </PageTransition>
           }
         />

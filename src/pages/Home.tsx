@@ -21,6 +21,8 @@ import { useBookingStore } from '../store/useBookingStore';
 import { useUIStore } from '../store/useUIStore';
 import { GameMarqueeSection } from '../sections/GameMarqueeSection';
 import { InsideArenaSection, StationItem } from '../sections/InsideArenaSection';
+import { STATIONS_DATA } from '../data/stationsData';
+import { StationCard } from '../components/ui/StationCard';
 
 export const Home: React.FC = () => {
   const parallax = useMouseParallax(0.025);
@@ -362,149 +364,9 @@ export const Home: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Station 1: PC Battle Stations */}
-          <GlassCard glow="pink">
-            <div className="flex items-center justify-between mb-4">
-              <div className="p-3 rounded-xl bg-[#FF2E63]/20 border border-[#FF2E63] text-[#FF2E63]">
-                <Monitor className="w-6 h-6" />
-              </div>
-              <span className="px-3 py-1 rounded-full bg-[#FF2E63]/10 border border-[#FF2E63]/30 text-xs font-mono text-[#FF2E63]">
-                from ₹120 / hr
-              </span>
-            </div>
-            <h3 className="font-display font-black text-xl text-[#F5F5FA] uppercase tracking-wide">
-              PC Battle Rigs
-            </h3>
-            <p className="text-xs text-[#8B8B9A] mt-2 leading-relaxed">
-              RTX 4080 Super GPUs, Intel i9 processors, 240Hz ZOWIE esports monitors & custom mechanical switches.
-            </p>
-            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-              <span className="text-[#00E5FF]">24 Rigs Available</span>
-              <Link to="/booking" className="text-[#FF2E63] hover:underline flex items-center gap-1 font-bold">
-                Book PC <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </GlassCard>
-
-          {/* Station 2: PS5 Lounge */}
-          <GlassCard glow="purple">
-            <div className="flex items-center justify-between mb-4">
-              <div className="p-3 rounded-xl bg-[#9D4EDD]/20 border border-[#9D4EDD] text-[#9D4EDD]">
-                <Tv className="w-6 h-6" />
-              </div>
-              <span className="px-3 py-1 rounded-full bg-[#9D4EDD]/10 border border-[#9D4EDD]/30 text-xs font-mono text-[#9D4EDD]">
-                from ₹150 / hr
-              </span>
-            </div>
-            <h3 className="font-display font-black text-xl text-[#F5F5FA] uppercase tracking-wide">
-              PS5 OLED Lounge
-            </h3>
-            <p className="text-xs text-[#8B8B9A] mt-2 leading-relaxed">
-              Plush recliner seating, 65" 4K OLED screens, DualSense controllers & FIFA 25 / Tekken couch co-op setups.
-            </p>
-            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-              <span className="text-[#00E5FF]">6 Lounges</span>
-              <Link to="/booking" className="text-[#9D4EDD] hover:underline flex items-center gap-1 font-bold">
-                Book PS5 <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </GlassCard>
-
-          {/* Station 3: VR Arena */}
-          <GlassCard glow="cyan">
-            <div className="flex items-center justify-between mb-4">
-              <div className="p-3 rounded-xl bg-[#00E5FF]/20 border border-[#00E5FF] text-[#00E5FF]">
-                <Headset className="w-6 h-6" />
-              </div>
-              <span className="px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-xs font-mono text-[#00E5FF]">
-                from ₹250 / hr
-              </span>
-            </div>
-            <h3 className="font-display font-black text-xl text-[#F5F5FA] uppercase tracking-wide">
-              VR Free-Roam Zone
-            </h3>
-            <p className="text-xs text-[#8B8B9A] mt-2 leading-relaxed">
-              Untethered Meta Quest 3 headsets with dedicated 10x10ft play area for full physical tactical shooter immersion.
-            </p>
-            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-              <span className="text-[#00E5FF]">4 Play Pods</span>
-              <Link to="/booking" className="text-[#00E5FF] hover:underline flex items-center gap-1 font-bold">
-                Book VR <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </GlassCard>
-
-          {/* Station 4: Racing Simulator */}
-          <GlassCard glow="pink">
-            <div className="flex items-center justify-between mb-4">
-              <div className="p-3 rounded-xl bg-[#FF2E63]/20 border border-[#FF2E63] text-[#FF2E63]">
-                <Disc className="w-6 h-6" />
-              </div>
-              <span className="px-3 py-1 rounded-full bg-[#FF2E63]/10 border border-[#FF2E63]/30 text-xs font-mono text-[#FF2E63]">
-                from ₹200 / hr
-              </span>
-            </div>
-            <h3 className="font-display font-black text-xl text-[#F5F5FA] uppercase tracking-wide">
-              Racing Simulator Rig
-            </h3>
-            <p className="text-xs text-[#8B8B9A] mt-2 leading-relaxed">
-              Direct-drive force feedback wheel, load-cell pedals, racing bucket seat & 49" curved ultrawide display.
-            </p>
-            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-              <span className="text-[#00E5FF]">2 Simulator Cockpits</span>
-              <Link to="/booking" className="text-[#FF2E63] hover:underline flex items-center gap-1 font-bold">
-                Book Racing <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </GlassCard>
-
-          {/* Station 5: Squad Room */}
-          <GlassCard glow="purple">
-            <div className="flex items-center justify-between mb-4">
-              <div className="p-3 rounded-xl bg-[#9D4EDD]/20 border border-[#9D4EDD] text-[#9D4EDD]">
-                <Users className="w-6 h-6" />
-              </div>
-              <span className="px-3 py-1 rounded-full bg-[#9D4EDD]/10 border border-[#9D4EDD]/30 text-xs font-mono text-[#9D4EDD]">
-                from ₹1,999 / 5 hrs
-              </span>
-            </div>
-            <h3 className="font-display font-black text-xl text-[#F5F5FA] uppercase tracking-wide">
-              Squad Private Pod
-            </h3>
-            <p className="text-xs text-[#8B8B9A] mt-2 leading-relaxed">
-              5 synchronized side-by-side rigs in a sound-isolated glass room. Built specifically for team scrims & tournaments.
-            </p>
-            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-              <span className="text-[#00E5FF]">2 Squad Rooms</span>
-              <Link to="/booking" className="text-[#9D4EDD] hover:underline flex items-center gap-1 font-bold">
-                Book Squad <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </GlassCard>
-
-          {/* Station 6: Pool & Arcade Hangout */}
-          <GlassCard glow="cyan">
-            <div className="flex items-center justify-between mb-4">
-              <div className="p-3 rounded-xl bg-[#00E5FF]/20 border border-[#00E5FF] text-[#00E5FF]">
-                <Trophy className="w-6 h-6" />
-              </div>
-              <span className="px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-xs font-mono text-[#00E5FF]">
-                Free for Members
-              </span>
-            </div>
-            <h3 className="font-display font-black text-xl text-[#F5F5FA] uppercase tracking-wide">
-              Pool & Retro Arcade
-            </h3>
-            <p className="text-xs text-[#8B8B9A] mt-2 leading-relaxed">
-              Full-size tournament pool table, retro arcade cabinets, ambient neon bar seating & community lounge.
-            </p>
-            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-              <span className="text-[#00E5FF]">Chill Corner</span>
-              <Link to="/gallery" className="text-[#00E5FF] hover:underline flex items-center gap-1 font-bold">
-                View Photos <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </GlassCard>
+          {STATIONS_DATA.map((station) => (
+            <StationCard key={station.id} station={station} />
+          ))}
         </div>
       </section>
 
