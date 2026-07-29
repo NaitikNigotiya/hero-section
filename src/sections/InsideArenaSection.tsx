@@ -190,14 +190,15 @@ export const InsideArenaSection: React.FC<InsideArenaSectionProps> = ({
                   key={item.id}
                   onClick={() => handleCardClick(index, item)}
                   style={{
-                    transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                    willChange: 'transform, opacity',
+                    transform: `translate3d(${translateX}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
                     opacity,
-                    filter: `blur(${blur})`,
                     zIndex,
                     pointerEvents,
-                    transition: 'transform 0.75s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.75s ease, filter 0.75s ease',
+                    transition: 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease',
+                    backfaceVisibility: 'hidden',
                   }}
-                  className={`absolute w-[260px] sm:w-[300px] lg:w-[320px] h-[370px] sm:h-[410px] rounded-3xl bg-[#121218]/95 backdrop-blur-xl border transition-all duration-300 cursor-pointer overflow-hidden ${
+                  className={`absolute w-[260px] sm:w-[300px] lg:w-[320px] h-[370px] sm:h-[410px] rounded-3xl bg-[#121218]/95 border cursor-pointer overflow-hidden gpu-layer ${
                     isCenter
                       ? 'border-[#FF2E63] shadow-[0_0_45px_rgba(255,46,99,0.45)]'
                       : 'border-white/10 hover:border-[#FF2E63]/50'

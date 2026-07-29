@@ -53,9 +53,11 @@ export const GlassCard: React.FC<GlassCardProps> = ({
         perspective: 1000,
         rotateX,
         rotateY,
+        willChange: 'transform',
+        transform: 'translate3d(0,0,0)',
       }}
       transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-      className={`relative group bg-[#121218]/85 backdrop-blur-xl border rounded-2xl p-6 transition-all duration-300 ${glowBorderClass} ${className}`}
+      className={`relative group bg-[#121218]/90 border rounded-2xl p-6 transition-colors duration-300 gpu-layer ${glowBorderClass} ${className}`}
     >
       {/* HUD Corner Brackets */}
       {cornerBrackets && (

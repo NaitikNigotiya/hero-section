@@ -31,7 +31,12 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onClick }) => {
   return (
     <div
       onClick={handleCardClick}
-      className="group relative w-full h-[360px] sm:h-[400px] rounded-2xl overflow-hidden cursor-pointer border border-white/10 hover:border-[#FF2E63]/70 transition-all duration-300 shadow-xl bg-[#121218] select-none flex flex-col justify-between"
+      style={{
+        willChange: 'transform',
+        transform: 'translate3d(0,0,0)',
+        backfaceVisibility: 'hidden',
+      }}
+      className="group relative w-full h-[360px] sm:h-[400px] rounded-2xl overflow-hidden cursor-pointer border border-white/10 hover:border-[#FF2E63]/80 transition-colors duration-300 shadow-xl bg-[#121218] select-none flex flex-col justify-between gpu-layer"
     >
       {/* ── 1. Poster Cover Art ── */}
       <div className="absolute inset-0 w-full h-full bg-[#1A1A22] overflow-hidden">
@@ -39,7 +44,10 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onClick }) => {
           <img
             src={game.cover_url}
             alt={game.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95 group-hover:brightness-90"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out filter brightness-95 group-hover:brightness-90"
+            style={{ willChange: 'transform' }}
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#1A1A24] to-[#121218]">
@@ -54,7 +62,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onClick }) => {
 
       {/* ── 2. Top-Right IGDB Score Pill (Always Visible) ── */}
       {game.rating && (
-        <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md border border-[#F59E0B]/40 flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#F59E0B] shadow-lg">
+        <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md bg-[#0A0A0F]/90 border border-[#F59E0B]/40 flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#F59E0B] shadow-lg">
           <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
           <span>{Math.round(game.rating)} IGDB</span>
         </div>
@@ -75,7 +83,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onClick }) => {
       </div>
 
       {/* ── 4. Desktop Hover-Reveal Overlay (Reveals Year, Genres & Dual Actions) ── */}
-      <div className="hidden sm:flex absolute inset-0 z-20 bg-[#0A0A0F]/90 backdrop-blur-md p-5 flex-col justify-between opacity-0 group-hover:opacity-100 transition-all duration-300 ease-out pointer-events-none group-hover:pointer-events-auto border border-[#FF2E63]/40 rounded-2xl">
+      <div className="hidden sm:flex absolute inset-0 z-20 bg-[#0A0A0F]/92 p-5 flex-col justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-250 ease-out pointer-events-none group-hover:pointer-events-auto border border-[#FF2E63]/40 rounded-2xl">
         
         {/* Top Section */}
         <div>

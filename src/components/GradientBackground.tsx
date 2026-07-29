@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export const GradientBackground: React.FC = () => {
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[#0A0A0F]">
+    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[#0A0A0F] gpu-layer">
       {/* Primary Hero Ambient Radial Gradients */}
       <div 
         className="absolute inset-0"
@@ -12,57 +12,63 @@ export const GradientBackground: React.FC = () => {
         }}
       />
 
-      {/* Moving Cyber Grid Lines Texture Overlay */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-35 animate-grid-move" />
+      {/* Grid Lines Texture Overlay */}
+      <div className="absolute inset-0 bg-cyber-grid opacity-25" />
 
       {/* Pulsing Floating Ambient Neon Pink Glow Orb */}
       <motion.div
         animate={{
-          scale: [1, 1.25, 1],
-          opacity: [0.45, 0.75, 0.45],
+          scale: [1, 1.15, 1],
+          opacity: [0.45, 0.65, 0.45],
         }}
         transition={{
           duration: 7,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[750px] h-[750px] rounded-full blur-[150px]"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[750px] h-[750px] rounded-full blur-[140px] gpu-layer"
         style={{
           background: "radial-gradient(circle, rgba(255,46,99,0.4) 0%, rgba(157,78,221,0.25) 50%, transparent 80%)",
+          willChange: "transform, opacity",
+          transform: "translate3d(0,0,0)",
         }}
       />
 
       {/* Pulsing Left Accent Cyan Orb */}
       <motion.div
         animate={{
-          y: [-20, 20, -20],
-          opacity: [0.25, 0.5, 0.25],
+          y: [-15, 15, -15],
+          opacity: [0.25, 0.45, 0.25],
         }}
         transition={{
           duration: 9,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute top-[-10%] left-[-5%] w-[650px] h-[650px] rounded-full blur-[170px]"
+        className="absolute top-[-10%] left-[-5%] w-[650px] h-[650px] rounded-full blur-[150px] gpu-layer"
         style={{
           background: "radial-gradient(circle, rgba(0,229,255,0.3) 0%, transparent 70%)",
+          willChange: "transform, opacity",
+          transform: "translate3d(0,0,0)",
         }}
       />
 
       {/* Pulsing Right Purple Glow */}
       <motion.div
         animate={{
-          x: [20, -20, 20],
-          opacity: [0.3, 0.6, 0.3],
+          x: [15, -15, 15],
+          opacity: [0.3, 0.5, 0.3],
         }}
         transition={{
           duration: 8,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute bottom-[-10%] right-[-10%] w-[700px] h-[700px] rounded-full blur-[160px]"
+        className="absolute bottom-[-10%] right-[-10%] w-[700px] h-[700px] rounded-full blur-[150px] gpu-layer"
         style={{
           background: "radial-gradient(circle, rgba(157,78,221,0.35) 0%, transparent 75%)",
+          willChange: "transform, opacity",
+          transform: "translate3d(0,0,0)",
         }}
       />
 
@@ -74,7 +80,7 @@ export const GradientBackground: React.FC = () => {
       </div>
 
       {/* Subtle Noise Texture Overlay */}
-      <svg className="absolute inset-0 w-full h-full opacity-[0.04] mix-blend-overlay">
+      <svg className="absolute inset-0 w-full h-full opacity-[0.03] mix-blend-overlay pointer-events-none">
         <filter id="noiseFilter">
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
         </filter>

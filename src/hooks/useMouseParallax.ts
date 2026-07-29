@@ -27,15 +27,20 @@ export function useMouseParallax(intensity = 0.03): ParallaxOffset {
     };
 
     const updatePosition = () => {
-      // Lerp for butter-smooth movement
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
 
-      setPosition({ x: currentX, y: currentY });
+      // Only update state if there is meaningful difference to avoid waste re-renders
+      if (Math.abs(dx) > 0.005 || Math.abs(dy) > 0.005) {
+        currentX += dx * 0.08;
+        currentY += dy * 0.08;
+        setPosition({ x: currentX, y: currentY });
+      }
+
       animationFrameId = requestAnimationFrame(updatePosition);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     animationFrameId = requestAnimationFrame(updatePosition);
 
     return () => {

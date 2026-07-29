@@ -9,7 +9,6 @@ import { PwaInstallPrompt } from './components/pwa/PwaInstallPrompt';
 import { Modal } from './components/ui/Modal';
 import { NeonButton } from './components/ui/NeonButton';
 import { GradientBackground } from './components/GradientBackground';
-import { FloatingParticles } from './components/FloatingParticles';
 
 import { Home } from './pages/Home';
 import { Games } from './pages/Games';
@@ -93,9 +92,8 @@ export const AppContent: React.FC = () => {
       {/* Decorative vertical red rail on far left edge */}
       <div className="fixed top-0 bottom-0 left-0 w-[2px] bg-gradient-to-b from-[#FF2E63] via-[#9D4EDD] to-transparent z-40 opacity-70 shadow-[0_0_10px_#FF2E63]" />
 
-      {/* Ambient Background & Floating Particles */}
+      {/* Ambient Background */}
       <GradientBackground />
-      <FloatingParticles />
 
       {/* Navigation */}
       <Navbar />
