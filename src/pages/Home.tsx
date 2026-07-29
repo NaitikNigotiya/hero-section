@@ -23,6 +23,7 @@ import { GameMarqueeSection } from '../sections/GameMarqueeSection';
 import { InsideArenaSection, StationItem } from '../sections/InsideArenaSection';
 import { STATIONS_DATA } from '../data/stationsData';
 import { StationCard } from '../components/ui/StationCard';
+import { Station3DCarousel } from '../components/ui/Station3DCarousel';
 
 export const Home: React.FC = () => {
   const parallax = useMouseParallax(0.025);
@@ -356,17 +357,21 @@ export const Home: React.FC = () => {
         4. HARDWARE ARSENAL STATIONS SECTION (id="stations")
         ========================================================
       */}
-      <section id="stations" className="py-20 px-6 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
+      <section id="stations" className="py-20 px-6 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06] overflow-hidden">
         <SectionHeading
           kicker="OUR ARSENAL"
           title="Built For Peak Performance"
           subtitle="Equipped with top-tier hardware specs to deliver zero latency, ultra-high refresh rates & max FPS."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {STATIONS_DATA.map((station) => (
-            <StationCard key={station.id} station={station} />
-          ))}
+        {/* 6 Large Station Cards with Continuous 3D Loop Animation */}
+        <Station3DCarousel stations={STATIONS_DATA} />
+
+        {/* Explore All Stations CTA */}
+        <div className="mt-10 flex justify-center">
+          <NeonButton variant="outline" onClick={() => navigate('/stations')}>
+            EXPLORE ALL STATIONS & FULL HARDWARE SPECS
+          </NeonButton>
         </div>
       </section>
 
