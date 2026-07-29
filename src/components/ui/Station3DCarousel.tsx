@@ -83,14 +83,12 @@ export const Station3DCarousel: React.FC<Station3DCarouselProps> = ({ stations }
       case 'Trophy': return <Trophy className="w-4 h-4" />;
       default: return <Monitor className="w-4 h-4" />;
     }
-  };
-
-  return (
+  };  return (
     <div className="relative w-full flex flex-col items-center justify-center my-2">
       
       {/* 3D Perspective Carousel Viewport — Landscape Ratio */}
       <div
-        className="relative w-full h-[320px] xs:h-[350px] sm:h-[380px] flex items-center justify-center select-none touch-pan-y overflow-visible"
+        className="relative w-full h-[370px] xs:h-[410px] sm:h-[450px] flex items-center justify-center select-none touch-pan-y overflow-visible"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onPointerDown={handlePointerDown}
@@ -108,8 +106,8 @@ export const Station3DCarousel: React.FC<Station3DCarouselProps> = ({ stations }
           const absOffset = Math.abs(offset);
 
           // Responsive offset translation for landscape cards
-          const translateX = offset * 260;
-          const translateZ = absOffset === 0 ? 0 : absOffset === 1 ? -160 : -350;
+          const translateX = offset * 270;
+          const translateZ = absOffset === 0 ? 0 : absOffset === 1 ? -170 : -370;
           const rotateY = offset === 0 ? 0 : offset > 0 ? -28 : 28;
           const scale = absOffset === 0 ? 1 : absOffset === 1 ? 0.82 : 0.62;
           const opacity = absOffset === 0 ? 1 : absOffset === 1 ? 0.75 : 0;
@@ -142,7 +140,7 @@ export const Station3DCarousel: React.FC<Station3DCarouselProps> = ({ stations }
                 transition: 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease',
                 backfaceVisibility: 'hidden',
               }}
-              className={`absolute w-[320px] xs:w-[420px] sm:w-[540px] lg:w-[620px] h-[270px] xs:h-[310px] sm:h-[340px] rounded-3xl bg-[#121218]/95 border cursor-pointer overflow-hidden flex flex-col justify-between gpu-layer ${
+              className={`absolute w-[320px] xs:w-[430px] sm:w-[560px] lg:w-[640px] h-[310px] xs:h-[355px] sm:h-[390px] rounded-3xl bg-[#121218]/95 border cursor-pointer overflow-hidden flex flex-col justify-between gpu-layer ${
                 isCenter ? glowBorder : 'border-white/15 hover:border-white/40'
               }`}
             >
@@ -174,22 +172,22 @@ export const Station3DCarousel: React.FC<Station3DCarouselProps> = ({ stations }
               </div>
 
               {/* BOTTOM CONTENT: Landscape Layout */}
-              <div className="relative z-20 p-4 sm:p-5 pt-0 mt-auto flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3">
-                <div className="space-y-1 max-w-sm sm:max-w-md">
+              <div className="relative z-20 p-4 sm:p-6 pt-0 mt-auto flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+                <div className="space-y-1.5 max-w-sm sm:max-w-md">
                   <span className="text-[10px] font-mono text-[#00E5FF] uppercase font-bold tracking-widest block">
                     {st.availability}
                   </span>
-                  <h3 className="font-display font-black text-xl sm:text-2xl text-white uppercase tracking-tight leading-tight drop-shadow-md">
+                  <h3 className="font-display font-black text-xl sm:text-2xl lg:text-3xl text-white uppercase tracking-tight leading-tight drop-shadow-md">
                     {st.title}
                   </h3>
-                  <p className="text-[11px] sm:text-xs text-[#8B8B9A] font-sans leading-snug line-clamp-2">
+                  <p className="text-[11px] sm:text-xs text-[#8B8B9A] font-sans leading-relaxed line-clamp-2">
                     {st.shortDescription}
                   </p>
 
                   {/* Key Spec Chips */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {st.specs.slice(0, 3).map((spec, i) => (
-                      <span key={i} className="px-2 py-0.5 rounded bg-black/75 border border-white/10 text-[9px] sm:text-[10px] font-mono text-white font-medium">
+                      <span key={i} className="px-2.5 py-0.5 rounded bg-black/75 border border-white/10 text-[9px] sm:text-[10px] font-mono text-white font-medium">
                         {spec.value.split(' ')[0]} {spec.value.split(' ')[1]}
                       </span>
                     ))}
@@ -203,7 +201,7 @@ export const Station3DCarousel: React.FC<Station3DCarouselProps> = ({ stations }
                       e.stopPropagation();
                       navigate('/booking');
                     }}
-                    className="flex-1 sm:flex-none py-2 px-4 rounded-xl bg-[#FF2E63] hover:bg-[#FF3D7F] text-white text-[11px] font-mono font-extrabold uppercase tracking-wider shadow-[0_0_15px_rgba(255,46,99,0.5)] transition-all"
+                    className="flex-1 sm:flex-none py-2.5 px-4 rounded-xl bg-[#FF2E63] hover:bg-[#FF3D7F] text-white text-[11px] font-mono font-extrabold uppercase tracking-wider shadow-[0_0_15px_rgba(255,46,99,0.5)] transition-all"
                   >
                     BOOK RIG
                   </button>
@@ -213,32 +211,13 @@ export const Station3DCarousel: React.FC<Station3DCarouselProps> = ({ stations }
                       e.stopPropagation();
                       navigate(`/stations/${st.id}`);
                     }}
-                    className="py-2 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[11px] font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all"
+                    className="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[11px] font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all"
                   >
                     SPECS <ArrowRight className="w-3.5 h-3.5 text-[#00E5FF]" />
                   </button>
                 </div>
               </div>
             </div>
-          );
-        })}
-      </div>
-
-      {/* Pagination Dot Indicator Pills */}
-      <div className="flex items-center justify-center gap-2 mt-6">
-        {stations.map((st, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <button
-              key={st.id}
-              onClick={() => setActiveIndex(idx)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                isActive
-                  ? 'w-8 bg-[#FF2E63] shadow-[0_0_12px_#FF2E63]'
-                  : 'w-2 bg-white/20 hover:bg-white/50'
-              }`}
-              aria-label={`Go to station ${idx + 1}`}
-            />
           );
         })}
       </div>

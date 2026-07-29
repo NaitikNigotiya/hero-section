@@ -421,42 +421,6 @@ export const Home: React.FC = () => {
 
       {/* 
         ========================================================
-        6. CAFE & SNACKS MENU (id="cafe")
-        ========================================================
-      */}
-      <section id="cafe" className="py-20 px-6 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
-        <SectionHeading
-          kicker="FUEL UP"
-          title="Cyber Bar & Cafe Menu"
-          subtitle="Delivered directly to your rig desk without pausing your match."
-        />
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl bg-[#121218] border border-white/10 text-center">
-            <span className="text-2xl block mb-2">⚡</span>
-            <h4 className="font-display font-bold text-sm text-white uppercase">Overclock Energy Brew</h4>
-            <p className="text-[11px] text-[#8B8B9A] mt-1">₹140 • Iced Matcha Energy</p>
-          </div>
-          <div className="p-5 rounded-2xl bg-[#121218] border border-white/10 text-center">
-            <span className="text-2xl block mb-2">🍔</span>
-            <h4 className="font-display font-bold text-sm text-white uppercase">Cyber Smash Burger</h4>
-            <p className="text-[11px] text-[#8B8B9A] mt-1">₹220 • Double Patty & Fries</p>
-          </div>
-          <div className="p-5 rounded-2xl bg-[#121218] border border-white/10 text-center">
-            <span className="text-2xl block mb-2">🍕</span>
-            <h4 className="font-display font-bold text-sm text-white uppercase">LAN Squad Pizza</h4>
-            <p className="text-[11px] text-[#8B8B9A] mt-1">₹399 • 12" Pepperoni</p>
-          </div>
-          <div className="p-5 rounded-2xl bg-[#121218] border border-white/10 text-center">
-            <span className="text-2xl block mb-2">☕</span>
-            <h4 className="font-display font-bold text-sm text-white uppercase">Cold Nitro Coffee</h4>
-            <p className="text-[11px] text-[#8B8B9A] mt-1">₹160 • High Caffeine Boost</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 
-        ========================================================
         7. LOCATION & HOURS SECTION (id="visit")
         ========================================================
       */}
