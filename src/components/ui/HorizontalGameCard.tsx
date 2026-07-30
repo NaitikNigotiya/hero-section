@@ -31,9 +31,11 @@ export const HorizontalGameCard: React.FC<HorizontalGameCardProps> = ({
     if (onClick) {
       onClick();
     } else {
-      navigate(`/games/${game.id}`);
+      // Prefer slug for exact IGDB lookup (e.g. "valorant")
+      navigate(`/games/${game.slug ?? game.id}`);
     }
   };
+
 
   const isGold = ratingColor === 'gold';
   const starClass = isGold ? 'text-[#F59E0B] fill-[#F59E0B]' : 'text-[#FF2E63] fill-[#FF2E63]';

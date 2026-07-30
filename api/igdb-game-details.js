@@ -124,12 +124,17 @@ export default async function handler(req, res) {
 
   const { id } = req.query || {};
 
-  if (!id || isNaN(Number(id))) {
-    return res.status(400).json({ error: 'A valid numeric "id" query param is required.' });
+  if (!id) {
+    return res.status(400).json({ error: 'An "id" (numeric IGDB ID or slug string) query param is required.' });
   }
 
+  const isNumericId = !isNaN(Number(id)) && String(Number(id)) === String(id).trim();
+
   try {
-    const body = `fields ${API_FIELDS};\nwhere id = ${Number(id)};\nlimit 1;`;
+    // Support both numeric ID and slug-based lookups
+    const body = isNumericId
+      ? `fields ${API_FIELDS};\nwhere id = ${Number(id)};\nlimit 1;`
+      : `fields ${API_FIELDS};\nwhere slug = "${String(id).trim()}";\nlimit 1;`;
 
     const igdbRes = await fetchFromIgdb('/games', body);
 
@@ -142,7 +147,7 @@ export default async function handler(req, res) {
     const results = await igdbRes.json();
 
     if (!results || results.length === 0) {
-      return res.status(404).json({ error: `Game with id ${id} not found in IGDB.` });
+      return res.status(404).json({ error: `Game with id/slug "${id}" not found in IGDB.` });
     }
 
     const rawGame = results[0];

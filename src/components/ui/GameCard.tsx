@@ -16,7 +16,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onClick }) => {
     if (onClick) {
       onClick();
     } else {
-      navigate(`/games/${game.id}`);
+      navigate(`/games/${game.slug ?? game.id}`);
     }
   };
 

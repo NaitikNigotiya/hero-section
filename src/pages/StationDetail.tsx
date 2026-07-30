@@ -23,6 +23,7 @@ export const StationDetail: React.FC = () => {
 
   useEffect(() => {
     if (!id) return;
+    window.scrollTo(0, 0);
     const found = STATIONS_DATA.find((s) => s.id === id);
     if (found) {
       setStation(found);

@@ -526,33 +526,27 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 30-Second Arena Virtual Tour Modal */}
-      <Modal isOpen={tourModalOpen} onClose={() => setTourModalOpen(false)} title="30-Second CyberZone Arena Tour" maxWidth="2xl">
+      <Modal isOpen={tourModalOpen} onClose={() => setTourModalOpen(false)} title="CyberZone Arena Tour" maxWidth="sm">
         <div className="space-y-4">
-          <div className="relative rounded-xl overflow-hidden border border-[#00E5FF]/40 shadow-2xl bg-black aspect-video flex items-center justify-center">
-            <img
-              src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80"
-              alt="Arena Tour Preview"
-              className="w-full h-full object-cover filter brightness-90"
+          {/* YouTube Shorts embed — portrait 9:16 aspect ratio */}
+          <div className="relative rounded-xl overflow-hidden border border-[#00E5FF]/40 shadow-2xl bg-black mx-auto" style={{ maxWidth: '240px', aspectRatio: '9/16' }}>
+            <iframe
+              src="https://www.youtube.com/embed/ZwpYXwWxTaQ?autoplay=1&mute=1&rel=0&loop=1&playlist=ZwpYXwWxTaQ"
+              title="CyberZone Cafe Tour"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="absolute inset-0 w-full h-full"
+              style={{ border: 0 }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] via-transparent to-transparent flex flex-col justify-end p-6">
-              <span className="px-3 py-1 rounded-full bg-[#00E5FF] text-black font-mono text-[10px] font-bold w-fit mb-2">
-                4K VIRTUAL TOUR ACTIVE
-              </span>
-              <h4 className="font-display font-black text-xl text-white uppercase">
-                Welcome to CyberZone Arena
-              </h4>
-              <p className="text-xs text-[#8B8B9A] mt-1">
-                48 RTX 4080 Rigs • PS5 OLED Lounge • VR Free-Roam Pods • Cyber Bar
-              </p>
-            </div>
           </div>
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex justify-center pt-1">
             <NeonButton variant="primary" onClick={() => { setTourModalOpen(false); navigate('/booking'); }}>
               RESERVE YOUR SLOT
             </NeonButton>
           </div>
         </div>
       </Modal>
+
 
     </div>
   );

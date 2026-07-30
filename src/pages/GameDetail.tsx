@@ -17,6 +17,7 @@ import {
 } from '../types/igdb';
 import { getFullGameDetails, toStarRating } from '../services/igdbApi';
 import { MOCK_GAMES } from '../data/mockGames';
+import { FULL_LIBRARY_MARQUEE, TOP_RATED_MARQUEE } from '../data/marqueeGamesData';
 import { GlassCard } from '../components/ui/GlassCard';
 import { NeonButton } from '../components/ui/NeonButton';
 import { Modal } from '../components/ui/Modal';
@@ -39,6 +40,7 @@ export const GameDetail: React.FC = () => {
   useEffect(() => {
     if (!id) return;
 
+    window.scrollTo(0, 0);
     let isMounted = true;
     setLoading(true);
     setError(false);
@@ -57,8 +59,36 @@ export const GameDetail: React.FC = () => {
         console.error('Failed to load full game details:', err);
         if (!isMounted) return;
 
-        // Fallback: search mock data
-        const mock = MOCK_GAMES.find((g) => String(g.id) === id) || MOCK_GAMES[0];
+        // Fallback: search MOCK_GAMES, FULL_LIBRARY_MARQUEE & TOP_RATED_MARQUEE
+        const allMarquee = [...FULL_LIBRARY_MARQUEE, ...TOP_RATED_MARQUEE];
+        
+        let mock: IGDBGame | null =
+          MOCK_GAMES.find((g) => g.slug === id || String(g.id) === id) || null;
+
+        if (!mock) {
+          const marqueeFound = allMarquee.find(
+            (g) => g.slug === id || String(g.id) === id
+          );
+          if (marqueeFound) {
+            mock = {
+              id: typeof marqueeFound.id === 'number' ? marqueeFound.id : parseInt(String(marqueeFound.id), 10) || 99999,
+              slug: marqueeFound.slug || String(id),
+              name: marqueeFound.title,
+              cover_url: marqueeFound.image || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80',
+              release_date: '2023-11-15',
+              rating: marqueeFound.rating ? Math.round(marqueeFound.rating * 20) : 90,
+              rating_count: 8500,
+              genres: marqueeFound.genre ? [{ id: 1, name: marqueeFound.genre }] : [{ id: 1, name: 'Esports' }],
+              platforms: [{ id: 6, name: 'PC (Windows)' }, { id: 167, name: 'PlayStation 5' }],
+            };
+          }
+        }
+
+        // Final safety net if ID is completely unrecognized
+        if (!mock) {
+          mock = MOCK_GAMES[0];
+        }
+
         if (mock) {
           setDetails({
             id: mock.id,
