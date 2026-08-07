@@ -15,29 +15,65 @@ export default {
     },
     extend: {
       colors: {
-        'void': '#0A0A0F',
-        'surface': '#121218',
-        'surface-2': '#1A1A22',
-        'neon-pink': '#FF2E63',
-        'neon-pink-soft': '#FF6B9D',
-        'neon-purple': '#9D4EDD',
-        'neon-purple-2': '#6C2BD9',
-        'accent-cyan': '#00E5FF',
-        'text-primary': '#F5F5FA',
-        'text-muted': '#8B8B9A',
-        'border-glow': 'rgba(255, 46, 99, 0.35)',
+        // Backgrounds
+        'void':      '#090909',
+        'surface':   '#111111',
+        'surface-2': '#151515',
+        'card':      '#181818',
+
+        // Text
+        'text-primary':   '#F5F5F5',
+        'text-secondary': '#A1A1A1',
+        'text-muted':     '#737373',
+
+        // Single accent
+        'accent':   '#FF3D6E',  // rose-pink — primary CTAs
+        'accent-2': '#9D4EDD',  // purple — badges, secondary labels
+        'accent-amber': '#F59E0B', // amber — ratings
+
+        // Borders
+        'border-subtle': 'rgba(255,255,255,0.08)',
+        'border-hover':  'rgba(255,255,255,0.18)',
       },
       fontFamily: {
-        rajdhani: ["Rajdhani", "sans-serif"],
-        orbitron: ["Orbitron", "sans-serif"],
-        chakra: ["Chakra Petch", "sans-serif"],
-        mono: ["Share Tech Mono", "monospace"],
-        sans: ["Inter", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        // Display — Bebas Neue: hero titles, section headings, brand logo
+        display: ['"Bebas Neue"', 'sans-serif'],
+        logo:    ['"Bebas Neue"', 'sans-serif'],
+        heading: ['"Bebas Neue"', 'sans-serif'],
+
+        // UI Default — Inter: everything else
+        sans:          ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        nav:           ['Inter', 'sans-serif'],
+        button:        ['Inter', 'sans-serif'],
+        card:          ['Inter', 'sans-serif'],
+        'card-heading': ['Inter', 'sans-serif'],
+        price:         ['Inter', 'sans-serif'],
+        mono:          ['Inter', 'sans-serif'],
+        tech:          ['Inter', 'sans-serif'],
+
+        // Labels — Space Grotesk: chips, badges, small labels
+        'small-label': ['"Space Grotesk"', 'sans-serif'],
+        label:         ['"Space Grotesk"', 'sans-serif'],
+        space:         ['"Space Grotesk"', 'sans-serif'],
+
+        // Legacy aliases — point everything to Inter so no class breaks
+        rajdhani:    ['Inter', 'sans-serif'],
+        orbitron:    ['Inter', 'sans-serif'],
+        chakra:      ['Inter', 'sans-serif'],
+        oxanium:     ['Inter', 'sans-serif'],
+        btn:         ['Inter', 'sans-serif'],
+        subheading:  ['Inter', 'sans-serif'],
+        'font-nav':  ['Inter', 'sans-serif'],
       },
       boxShadow: {
-        'glow-pink': '0 0 20px rgba(255, 46, 99, 0.55), 0 0 60px rgba(255, 46, 99, 0.25)',
-        'glow-purple': '0 0 20px rgba(157, 78, 221, 0.5), 0 0 50px rgba(157, 78, 221, 0.2)',
-        'glass': '0 20px 50px rgba(0, 0, 0, 0.6)',
+        // Premium elevation shadows (no neon)
+        'sm':  '0 2px 8px rgba(0,0,0,0.25)',
+        'md':  '0 4px 16px rgba(0,0,0,0.30)',
+        'lg':  '0 8px 30px rgba(0,0,0,0.35)',
+        'xl':  '0 16px 48px rgba(0,0,0,0.45)',
+        'card': '0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25)',
+        'card-hover': '0 4px 12px rgba(0,0,0,0.35), 0 16px 40px rgba(0,0,0,0.35)',
+        'accent': '0 4px 20px rgba(255,61,110,0.25)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

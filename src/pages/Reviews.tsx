@@ -57,7 +57,7 @@ export const Reviews: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-[#F5F5FA] pt-28 pb-24">
+    <div className="min-h-screen bg-[#090909] text-[#F5F5FA] pt-28 pb-24">
       <PageContainer>
 
         {/* Section Heading */}
@@ -68,9 +68,9 @@ export const Reviews: React.FC = () => {
         />
 
         {/* Average Rating Hero GlassCard */}
-        <GlassCard glow="pink" className="mb-12 p-8 shadow-[0_0_40px_rgba(255,46,99,0.25)] flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+        <GlassCard glow="pink" className="mb-12 p-8  flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div className="flex items-center gap-6">
-            <div className="font-display font-black text-5xl sm:text-6xl text-[#FF2E63] text-glow-pink">
+            <div className="font-card-heading font-bold text-5xl sm:text-6xl text-[#FF2E63] ">
               4.9
             </div>
             <div>
@@ -79,7 +79,7 @@ export const Reviews: React.FC = () => {
                   <Star key={i} className="w-5 h-5 fill-current" />
                 ))}
               </div>
-              <p className="text-xs font-mono text-[#8B8B9A] tracking-wider">BASED ON 1,280+ VERIFIED GAMER REVIEWS</p>
+              <p className="text-xs font-small-label text-[#8B8B9A] tracking-wider">BASED ON 1,280+ VERIFIED GAMER REVIEWS</p>
             </div>
           </div>
 
@@ -99,17 +99,17 @@ export const Reviews: React.FC = () => {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`px-4 py-1.5 rounded-full font-mono text-xs uppercase transition-all ${
+                className={`px-4 py-1.5 rounded-full font-button text-xs uppercase transition-all ${
                   filter === f
-                    ? 'bg-[#FF2E63] text-white font-bold shadow-[0_0_12px_#FF2E63]'
-                    : 'bg-[#121218] text-[#8B8B9A] hover:text-white border border-white/10 hover:border-[#FF2E63]/40'
+                    ? 'bg-[#FF2E63] text-white font-bold '
+                    : 'bg-[#151515] text-[#8B8B9A] hover:text-white border border-white/10 hover:border-[#FF2E63]/40'
                 }`}
               >
                 {f === 'recent' ? 'Most Recent' : f === 'highest' ? 'Highest Rated' : 'Most Helpful'}
               </button>
             ))}
           </div>
-          <span className="text-xs font-mono text-[#00E5FF] hidden sm:block">
+          <span className="text-xs font-mono text-[#A1A1A1] hidden sm:block">
             SHOWING {sortedReviews.length} REVIEWS
           </span>
         </div>
@@ -141,7 +141,7 @@ export const Reviews: React.FC = () => {
                       <h5 className="font-display font-bold text-xs text-white uppercase">{rev.name}</h5>
                       {rev.verified && (
                         <span title="Verified Member">
-                          <CheckCircle className="w-3.5 h-3.5 text-[#00E5FF]" />
+                          <CheckCircle className="w-3.5 h-3.5 text-[#A1A1A1]" />
                         </span>
                       )}
                     </div>
@@ -151,7 +151,7 @@ export const Reviews: React.FC = () => {
 
                 <button
                   onClick={() => handleHelpfulClick(rev.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A1A22] border border-white/10 text-[11px] font-mono text-[#8B8B9A] hover:text-[#00E5FF] hover:border-[#00E5FF] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#181818] border border-white/10 text-[11px] font-mono text-[#8B8B9A] hover:text-[#A1A1A1] hover:border-white/[.10]"
                 >
                   <ThumbsUp className="w-3.5 h-3.5" />
                   <span>{rev.helpfulCount}</span>
@@ -172,7 +172,7 @@ export const Reviews: React.FC = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Phoenix_99"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#0A0A0F] border border-white/10 text-sm text-white focus:border-[#FF2E63] font-mono"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#090909] border border-white/10 text-sm text-white focus:border-[#FF2E63] font-mono"
               />
             </div>
 
@@ -197,7 +197,7 @@ export const Reviews: React.FC = () => {
               <select
                 value={gameTag}
                 onChange={(e) => setGameTag(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#0A0A0F] border border-white/10 text-xs font-mono text-white focus:border-[#FF2E63]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#090909] border border-white/10 text-xs font-mono text-white focus:border-[#FF2E63]"
               >
                 <option value="PC Battle Rig">PC Battle Rig</option>
                 <option value="PS5 OLED Lounge">PS5 OLED Lounge</option>
@@ -215,7 +215,7 @@ export const Reviews: React.FC = () => {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Tell us about the rigs, FPS performance, seating comfort & cafe snacks..."
-                className="w-full px-4 py-2.5 rounded-xl bg-[#0A0A0F] border border-white/10 text-sm text-white focus:border-[#FF2E63]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#090909] border border-white/10 text-sm text-white focus:border-[#FF2E63]"
               />
             </div>
 
@@ -234,3 +234,4 @@ export const Reviews: React.FC = () => {
     </div>
   );
 };
+

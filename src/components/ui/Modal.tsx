@@ -50,34 +50,33 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0A0A0F]/85 backdrop-blur-md"
+            className="fixed inset-0 bg-[#090909]/80 backdrop-blur-sm"
           />
 
-          {/* Modal Container */}
+          {/* Modal Container — clean, no neon */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-            className={`relative w-full ${maxWidthClasses} bg-[#121218] border border-[#FF2E63]/40 rounded-2xl shadow-[0_0_50px_rgba(255,46,99,0.3)] z-10 overflow-hidden my-auto`}
+            exit={{ opacity: 0, scale: 0.96, y: 16 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+            className={`relative w-full ${maxWidthClasses} bg-[#181818] border border-white/[.12] rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.6)] z-10 overflow-hidden my-auto`}
           >
-            {/* HUD Corner Decorators */}
-            <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#FF2E63] rounded-tl-2xl" />
-            <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#FF2E63] rounded-br-2xl" />
+            {/* Accent top line — 2px rose-pink stripe, no glow */}
+            <span className="absolute inset-x-0 top-0 h-[2px] bg-[#FF3D6E] opacity-70 rounded-t-2xl" />
 
             {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-white/[0.08]">
+            <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-white/[.08]">
               {title && (
-                <h3 className="font-display font-black text-xl text-[#F5F5FA] uppercase tracking-wider">
+                <h3 className="font-display font-bold text-xl text-[#F5F5F5] uppercase tracking-wide">
                   {title}
                 </h3>
               )}
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-full bg-[#1A1A22] text-[#8B8B9A] hover:text-white hover:border-[#FF2E63]/50 transition-colors focus:outline-none"
+                className="ml-auto p-2 rounded-xl bg-white/[.05] border border-white/[.08] text-[#737373] hover:text-[#F5F5F5] hover:bg-white/[.10] transition-colors focus:outline-none"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 

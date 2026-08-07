@@ -138,13 +138,12 @@ export const Home: React.FC = () => {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="inline-flex items-center gap-1.5 sm:gap-2.5 px-3 sm:px-5 py-2 rounded-full bg-[#121218]/90 border border-[#FF2E63]/40 text-[10px] sm:text-xs font-mono tracking-widest text-[#F5F5FA] uppercase shadow-[0_0_20px_rgba(255,46,99,0.3)] backdrop-blur-md"
+            className="inline-flex items-center gap-1.5 sm:gap-2.5 px-3 sm:px-4 py-1.5 rounded-full bg-[#FF3D6E]/10 border border-[#FF3D6E]/30 text-[10px] sm:text-[11px] font-small-label text-[#FF3D6E] uppercase tracking-[0.18em]"
           >
-            <span className="w-2 h-2 rounded-full bg-[#FF2E63] shadow-[0_0_8px_#FF2E63] animate-pulse shrink-0" />
-            <span className="hidden xs:inline">CYBERZONE GAMING CAFE</span>
-            <span className="xs:hidden">CYBERZONE</span>
-            <span className="text-[#8B8B9A]">•</span>
-            <span className="text-[#00E5FF] font-semibold">GAME BEYOND REALITY</span>
+            <span className="w-1 h-1 rounded-full bg-[#FF3D6E] shrink-0" />
+            <span className="font-logo text-white">CYBERZONE</span>
+            <span className="text-[#FF3D6E]/40">·</span>
+            <span>Game beyond reality</span>
           </motion.div>
         </div>
 
@@ -155,8 +154,13 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-black tracking-tighter text-[#F5F5FA]/20 leading-none uppercase text-center whitespace-nowrap absolute"
-              style={{ fontSize: "clamp(3rem, 22vw, 6rem)" }}
+              className="font-display font-black tracking-tighter text-white/65 leading-none uppercase text-center whitespace-nowrap absolute"
+              style={{
+                fontSize: "clamp(3rem, 22vw, 6rem)",
+                filter: "blur(0.8px)",
+                maskImage: "radial-gradient(ellipse 92% 92% at 50% 50%, black 55%, transparent 100%)",
+                WebkitMaskImage: "radial-gradient(ellipse 92% 92% at 50% 50%, black 55%, transparent 100%)",
+              }}
               aria-hidden="true"
             >
               METAVERSE
@@ -168,11 +172,11 @@ export const Home: React.FC = () => {
               transition={{ duration: 1.2, delay: 0.1, ease: "easeOut" }}
               className="relative w-[280px] xs:w-[320px] sm:w-[380px] z-10"
             >
-              <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[80%] h-[70%] rounded-full bg-[#FF2E63]/30 blur-[80px] -z-10" />
+              <div className="absolute bottom-0 w-[60%] h-[40%] rounded-full bg-[#FF3D6E]/10 blur-[60px] -z-10" />
               <img
                 src="/character.png"
                 alt="CyberZone Esports Character"
-                className="w-full h-auto object-contain filter drop-shadow-[0_15px_40px_rgba(255,46,99,0.5)]"
+                className="w-full h-auto object-contain filter drop-shadow-[0_15px_40px_rgba(0,0,0,0.75)]"
               />
             </motion.div>
           </div>
@@ -184,11 +188,11 @@ export const Home: React.FC = () => {
             className="w-full max-w-sm flex flex-col gap-3 text-center items-center px-2"
           >
             <div>
-              <span className="text-[11px] font-mono text-[#FF2E63] uppercase tracking-widest block font-bold">
-                PREMIUM GAMING CAFE
+              <span className="text-[11px] font-small-label text-[#9D4EDD] uppercase tracking-[0.18em] block">
+                Premium gaming café
               </span>
-              <h2 className="font-display font-black text-3xl xs:text-4xl text-white uppercase tracking-tight leading-none mt-1 text-glow-pink">
-                ENTER THE<br />ARENA
+              <h2 className="font-display font-black text-3xl xs:text-4xl text-white uppercase tracking-tight leading-none mt-1">
+                ENTER THE <span className="text-[#FF3D6E]">ARENA</span>
               </h2>
             </div>
 
@@ -198,25 +202,25 @@ export const Home: React.FC = () => {
 
             <ul className="flex flex-col gap-1.5 text-xs font-mono text-white w-fit">
               <li className="flex items-center gap-2 text-[#F5F5FA]">
-                <Check className="w-3.5 h-3.5 text-[#FF2E63] shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[#FF3D6E] shrink-0" />
                 <span>120+ Games</span>
               </li>
               <li className="flex items-center gap-2 text-[#F5F5FA]">
-                <Check className="w-3.5 h-3.5 text-[#FF2E63] shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[#FF3D6E] shrink-0" />
                 <span>RTX Gaming PCs</span>
               </li>
               <li className="flex items-center gap-2 text-[#F5F5FA]">
-                <Check className="w-3.5 h-3.5 text-[#FF2E63] shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[#FF3D6E] shrink-0" />
                 <span>PS5 Stations</span>
               </li>
             </ul>
 
             <div className="flex flex-col xs:flex-row gap-3 w-full justify-center pt-1">
               <NeonButton variant="primary" className="text-xs py-2.5 px-5 w-full xs:w-auto" icon={<ArrowRight className="w-3.5 h-3.5" />} onClick={() => navigate('/booking')}>
-                RESERVE YOUR SLOT
+                Reserve your slot
               </NeonButton>
-              <NeonButton variant="outline" className="text-xs py-2.5 px-5 w-full xs:w-auto border-[#00E5FF]/50 text-[#00E5FF] hover:bg-[#00E5FF]/10" icon={<Play className="w-3.5 h-3.5 fill-current text-[#00E5FF]" />} onClick={() => setTourModalOpen(true)}>
-                WATCH TOUR
+              <NeonButton variant="outline" className="text-xs py-2.5 px-5 w-full xs:w-auto" icon={<Play className="w-3.5 h-3.5 fill-current" />} onClick={() => setTourModalOpen(true)}>
+                Watch tour
               </NeonButton>
             </div>
           </motion.div>
@@ -231,9 +235,12 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-black tracking-tighter text-[#F5F5FA]/90 leading-none uppercase text-center text-stroke-cyber text-glow-pink whitespace-nowrap glitch-hover cursor-default select-none"
+              className="font-display font-black tracking-tighter text-white/65 leading-none uppercase text-center whitespace-nowrap cursor-default select-none"
               style={{
                 fontSize: "clamp(3.5rem, 14vw, 11.5rem)",
+                filter: "blur(0.8px)",
+                maskImage: "radial-gradient(ellipse 92% 92% at 50% 50%, black 55%, transparent 100%)",
+                WebkitMaskImage: "radial-gradient(ellipse 92% 92% at 50% 50%, black 55%, transparent 100%)",
               }}
             >
               METAVERSE
@@ -251,7 +258,7 @@ export const Home: React.FC = () => {
               transition={{ duration: 1.2, delay: 0.1, ease: "easeOut" }}
               className="relative w-full max-w-[750px] lg:max-w-[950px] xl:max-w-[1050px] h-[92%] lg:h-[100%] flex items-end justify-center bottom-0"
             >
-              <div className="absolute top-1/4 w-[85%] h-[75%] rounded-full bg-[#FF2E63]/35 blur-[140px] -z-10" />
+              <div className="absolute bottom-0 w-[60%] h-[30%] rounded-full bg-black/50 blur-[80px] -z-10" />
 
               <img
                 src="/character.png"
@@ -268,11 +275,11 @@ export const Home: React.FC = () => {
             className="relative lg:absolute lg:left-12 xl:left-24 lg:bottom-10 xl:bottom-12 z-30 max-w-xs sm:max-w-[310px] w-full flex flex-col gap-2.5 text-left mb-6 lg:mb-0"
           >
             <div>
-              <span className="text-[11px] font-mono text-[#FF2E63] uppercase tracking-widest block font-bold">
-                PREMIUM GAMING CAFE
+              <span className="text-[11px] font-small-label text-[#9D4EDD] uppercase tracking-[0.18em] block">
+                Premium gaming café
               </span>
-              <h3 className="font-display font-black text-xl sm:text-2xl lg:text-3xl text-white uppercase tracking-tight leading-none mt-1 text-glow-pink">
-                ENTER THE<br />ARENA
+              <h3 className="font-display font-black text-xl sm:text-2xl lg:text-3xl text-white uppercase tracking-tight leading-none mt-1">
+                Enter the <span className="text-[#FF3D6E]">Arena</span>
               </h3>
             </div>
 
@@ -282,22 +289,22 @@ export const Home: React.FC = () => {
 
             <ul className="flex flex-col gap-1 text-xs font-mono text-white pt-0.5">
               <li className="flex items-center gap-2 text-[#F5F5FA]">
-                <Check className="w-3.5 h-3.5 text-[#FF2E63] shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[#FF3D6E] shrink-0" />
                 <span>120+ Games</span>
               </li>
               <li className="flex items-center gap-2 text-[#F5F5FA]">
-                <Check className="w-3.5 h-3.5 text-[#FF2E63] shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[#FF3D6E] shrink-0" />
                 <span>RTX Gaming PCs</span>
               </li>
               <li className="flex items-center gap-2 text-[#F5F5FA]">
-                <Check className="w-3.5 h-3.5 text-[#FF2E63] shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[#FF3D6E] shrink-0" />
                 <span>PS5 Stations</span>
               </li>
             </ul>
 
             <div className="pt-1">
               <NeonButton variant="primary" className="text-xs py-2.5 px-5" icon={<ArrowRight className="w-3.5 h-3.5" />} onClick={() => navigate('/booking')}>
-                RESERVE YOUR SLOT
+                Reserve your slot
               </NeonButton>
             </div>
           </motion.div>
@@ -309,25 +316,25 @@ export const Home: React.FC = () => {
             className="relative lg:absolute lg:right-12 xl:right-24 lg:bottom-10 xl:bottom-12 z-30 max-w-xs sm:max-w-[310px] w-full flex flex-col gap-2.5 text-left mb-6 lg:mb-0"
           >
             <div>
-              <span className="text-[11px] font-mono text-[#00E5FF] uppercase tracking-widest block font-bold">
-                EXPLORE INSIDE
+              <span className="text-[11px] font-small-label text-[#9D4EDD] uppercase tracking-[0.18em] block">
+                Explore inside
               </span>
               <h3 className="font-display font-black text-xl sm:text-2xl lg:text-3xl text-white uppercase tracking-tight leading-none mt-1">
-                TAKE A<br /><span className="text-[#00E5FF]">TOUR</span>
+                Take a <span className="text-[#9D4EDD]">Tour</span>
               </h3>
             </div>
 
-            <p className="text-xs text-[#8B8B9A] font-sans leading-relaxed">
+            <p className="text-xs text-[#737373] font-sans leading-relaxed">
               Walk through our gaming arena, explore every station, and see the setup before booking.
             </p>
 
-            <div className="text-xs font-mono text-[#00E5FF] font-bold py-0.5">
-              30 SECOND TOUR
+            <div className="text-xs font-small-label text-[#737373] py-0.5">
+              30-second tour
             </div>
 
             <div className="pt-1">
-              <NeonButton variant="outline" className="text-xs py-2.5 px-5 border-[#00E5FF]/50 text-[#00E5FF] hover:bg-[#00E5FF]/10" icon={<Play className="w-3.5 h-3.5 fill-current text-[#00E5FF]" />} onClick={() => setTourModalOpen(true)}>
-                WATCH CAFE TOUR
+              <NeonButton variant="outline" className="text-xs py-2.5 px-5" icon={<Play className="w-3.5 h-3.5 fill-current" />} onClick={() => setTourModalOpen(true)}>
+                Watch café tour
               </NeonButton>
             </div>
           </motion.div>
@@ -370,7 +377,7 @@ export const Home: React.FC = () => {
         {/* Explore All Stations CTA */}
         <div className="mt-10 flex justify-center">
           <NeonButton variant="outline" onClick={() => navigate('/stations')}>
-            EXPLORE ALL STATIONS & FULL HARDWARE SPECS
+            View all stations & specs
           </NeonButton>
         </div>
       </section>
@@ -389,9 +396,9 @@ export const Home: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {MOCK_REVIEWS.slice(0, 3).map((review) => (
-            <GlassCard key={review.id} glow="pink" className="flex flex-col justify-between">
+            <GlassCard key={review.id} className="flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-1 text-[#FF2E63] mb-3">
+                <div className="flex items-center gap-1 text-[#F5F5FA] mb-3">
                   {[...Array(review.rating)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
@@ -402,7 +409,7 @@ export const Home: React.FC = () => {
               </div>
 
               <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
-                <img src={review.avatar} alt={review.name} className="w-9 h-9 rounded-full object-cover border border-[#FF2E63]" />
+                <img src={review.avatar} alt={review.name} className="w-9 h-9 rounded-full object-cover border border-white/[.12]" />
                 <div>
                   <h5 className="font-display font-bold text-xs text-[#F5F5FA] uppercase">{review.name}</h5>
                   <span className="text-[10px] font-mono text-[#8B8B9A] block">{review.gameTag}</span>
@@ -414,7 +421,7 @@ export const Home: React.FC = () => {
 
         <div className="mt-10 flex justify-center">
           <NeonButton variant="outline" onClick={() => navigate('/reviews')}>
-            READ ALL REVIEWS & WRITE YOUR OWN
+            Read all reviews
           </NeonButton>
         </div>
       </section>
@@ -431,16 +438,16 @@ export const Home: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <GlassCard glow="cyan" className="flex flex-col justify-between">
+          <GlassCard className="flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#121218] border border-[#00E5FF]/40 text-xs font-mono text-[#00E5FF] mb-6">
-                <span className={`w-2 h-2 rounded-full ${isOpenNow() ? 'bg-emerald-400 animate-ping' : 'bg-red-500'}`} />
-                <span>{isOpenNow() ? 'OPEN NOW • READY FOR GAMING' : 'CLOSED NOW • OPENS 10 AM'}</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[.06] border border-white/[.10] text-xs font-small-label text-[#A1A1A1] mb-6">
+                <span className={`w-2 h-2 rounded-full ${isOpenNow() ? 'bg-emerald-500' : 'bg-red-500'}`} />
+                <span>{isOpenNow() ? 'Open now · Ready for gaming' : 'Closed · Opens 10 AM'}</span>
               </div>
 
               <div className="space-y-6 text-sm text-[#F5F5FA]">
                 <div className="flex items-start gap-4">
-                  <MapPin className="w-5 h-5 text-[#FF2E63] shrink-0 mt-1" />
+                  <MapPin className="w-5 h-5 text-[#F5F5FA] shrink-0 mt-1" />
                   <div>
                     <h5 className="font-display font-bold text-base uppercase">Arena Address</h5>
                     <p className="text-xs text-[#8B8B9A] mt-1">
@@ -450,7 +457,7 @@ export const Home: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Clock className="w-5 h-5 text-[#00E5FF] shrink-0 mt-1" />
+                  <Clock className="w-5 h-5 text-[#8B8B9A] shrink-0 mt-1" />
                   <div>
                     <h5 className="font-display font-bold text-base uppercase">Daily Hours</h5>
                     <p className="text-xs text-[#8B8B9A] mt-1">
@@ -461,7 +468,7 @@ export const Home: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Phone className="w-5 h-5 text-[#9D4EDD] shrink-0 mt-1" />
+                  <Phone className="w-5 h-5 text-[#8B8B9A] shrink-0 mt-1" />
                   <div>
                     <h5 className="font-display font-bold text-base uppercase">Front Desk Contact</h5>
                     <p className="text-xs text-[#8B8B9A] mt-1">
@@ -474,26 +481,25 @@ export const Home: React.FC = () => {
 
             <div className="mt-8 pt-6 border-t border-white/10">
               <NeonButton variant="primary" className="w-full" onClick={() => navigate('/booking')}>
-                BOOK RIG IN ADVANCE
+                Book a session
               </NeonButton>
             </div>
           </GlassCard>
 
-          <div className="relative rounded-2xl overflow-hidden border border-[#00E5FF]/40 shadow-[0_0_30px_rgba(0,229,255,0.2)] bg-[#121218] min-h-[350px] flex items-center justify-center p-8 text-center">
-            <div className="absolute inset-0 bg-cyber-grid opacity-30" />
+          <div className="relative rounded-2xl overflow-hidden border border-white/[.08] bg-[#151515] min-h-[350px] flex items-center justify-center p-8 text-center">
             <div className="relative z-10">
-              <div className="w-16 h-16 rounded-full bg-[#FF2E63]/20 border border-[#FF2E63] flex items-center justify-center mx-auto mb-4 shadow-[0_0_20px_#FF2E63]">
-                <MapPin className="w-8 h-8 text-[#FF2E63] animate-bounce" />
+              <div className="w-14 h-14 rounded-xl bg-white/[.05] border border-white/[.10] flex items-center justify-center mx-auto mb-4">
+                <MapPin className="w-7 h-7 text-[#A1A1A1]" />
               </div>
-              <h4 className="font-display font-black text-xl text-white uppercase">CYBERZONE BANGALORE ARENA</h4>
-              <p className="text-xs text-[#8B8B9A] max-w-sm mx-auto mt-2 font-mono">
-                Nexus Cyber Mall, 3rd Floor • Underground Parking Available
+              <h4 className="font-display font-black text-xl text-white uppercase">CyberZone Bangalore</h4>
+              <p className="text-xs text-[#737373] max-w-sm mx-auto mt-2 font-sans">
+                Nexus Cyber Mall, 3rd Floor · Underground parking available
               </p>
               <a
                 href="https://maps.google.com"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 mt-6 text-xs font-mono text-[#00E5FF] hover:underline"
+                className="inline-flex items-center gap-2 mt-6 text-xs font-medium text-[#A1A1A1] hover:text-[#F5F5F5] transition-colors"
               >
                 Open in Google Maps <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -508,17 +514,17 @@ export const Home: React.FC = () => {
         ========================================================
       */}
       <section id="cta-final" className="py-20 px-6 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
-        <div className="relative rounded-3xl p-10 sm:p-16 bg-gradient-to-r from-[#FF2E63]/20 via-[#121218] to-[#9D4EDD]/20 border border-[#FF2E63]/50 shadow-[0_0_50px_rgba(255,46,99,0.3)] text-center overflow-hidden">
+        <div className="relative rounded-3xl p-10 sm:p-16 bg-[#111111] border border-white/[.08] text-center overflow-hidden">
           <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="font-display font-black text-3xl sm:text-5xl text-white uppercase tracking-tight text-glow-pink">
-              READY TO LEVEL UP?
+            <h2 className="font-display font-black text-3xl sm:text-5xl text-white uppercase tracking-tight">
+              Ready to level up?
             </h2>
-            <p className="text-xs sm:text-sm text-[#8B8B9A] mt-3 font-sans leading-relaxed">
-              Reserve your RTX 4080 rig or PS5 OLED lounge in less than 60 seconds. Instant confirmation & slot lock.
+            <p className="text-sm text-[#737373] mt-4 font-sans leading-relaxed">
+              Reserve your RTX 4080 rig or PS5 OLED lounge in under 60 seconds. Instant confirmation.
             </p>
             <div className="mt-8 flex justify-center">
               <NeonButton variant="primary" icon={<ArrowRight className="w-4 h-4" />} onClick={() => navigate('/booking')}>
-                BOOK YOUR GAMING RIG NOW
+                Book your session
               </NeonButton>
             </div>
           </div>
@@ -529,7 +535,7 @@ export const Home: React.FC = () => {
       <Modal isOpen={tourModalOpen} onClose={() => setTourModalOpen(false)} title="CyberZone Arena Tour" maxWidth="sm">
         <div className="space-y-4">
           {/* YouTube Shorts embed — portrait 9:16 aspect ratio */}
-          <div className="relative rounded-xl overflow-hidden border border-[#00E5FF]/40 shadow-2xl bg-black mx-auto" style={{ maxWidth: '240px', aspectRatio: '9/16' }}>
+          <div className="relative rounded-xl overflow-hidden border border-white/[.10] shadow-2xl bg-black mx-auto" style={{ maxWidth: '240px', aspectRatio: '9/16' }}>
             <iframe
               src="https://www.youtube.com/embed/ZwpYXwWxTaQ?autoplay=1&mute=1&rel=0&loop=1&playlist=ZwpYXwWxTaQ"
               title="CyberZone Cafe Tour"
@@ -541,7 +547,7 @@ export const Home: React.FC = () => {
           </div>
           <div className="flex justify-center pt-1">
             <NeonButton variant="primary" onClick={() => { setTourModalOpen(false); navigate('/booking'); }}>
-              RESERVE YOUR SLOT
+              Reserve your slot
             </NeonButton>
           </div>
         </div>

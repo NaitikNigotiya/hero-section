@@ -16,7 +16,7 @@ export const Gallery: React.FC = () => {
     : GALLERY_ITEMS.filter((item) => item.category === activeTab);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-[#F5F5FA] pt-28 pb-24">
+    <div className="min-h-screen bg-[#090909] text-[#F5F5FA] pt-28 pb-24">
       <PageContainer>
 
         {/* Section Heading */}
@@ -34,10 +34,10 @@ export const Gallery: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setActiveTab(cat)}
-                className={`px-5 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                className={`px-5 py-2 rounded-full font-small-label text-xs font-semibold uppercase tracking-wider transition-all duration-200 border ${
                   isActive
-                    ? 'bg-[#FF2E63] text-white shadow-[0_0_20px_rgba(255,46,99,0.5)] border border-[#FF2E63]'
-                    : 'bg-[#121218] text-[#8B8B9A] hover:text-white border border-white/10 hover:border-[#FF2E63]/40'
+                    ? 'bg-[#FF3D6E] text-white border-[#FF3D6E]'
+                    : 'bg-transparent text-[#737373] hover:text-[#F5F5F5] border-white/[.10] hover:border-white/[.25]'
                 }`}
               >
                 {cat}
@@ -68,11 +68,11 @@ export const Gallery: React.FC = () => {
         <Modal isOpen={Boolean(selectedItem)} onClose={() => setSelectedItem(null)} maxWidth="4xl">
           {selectedItem && (
             <div className="space-y-4">
-              <div className="relative rounded-2xl overflow-hidden border border-[#FF2E63]/40 shadow-2xl bg-black">
+              <div className="relative rounded-xl overflow-hidden border border-white/[.08] bg-[#090909]">
                 <img src={selectedItem.image} alt={selectedItem.title} className="w-full h-auto max-h-[75vh] object-contain mx-auto" />
               </div>
               <div className="p-2">
-                <span className="text-xs font-mono text-[#00E5FF] uppercase tracking-wider font-bold">{selectedItem.category}</span>
+                <span className="text-[11px] font-small-label text-[#9D4EDD] uppercase tracking-[0.18em]">{selectedItem.category}</span>
                 <h3 className="font-display font-black text-2xl text-white uppercase mt-1">{selectedItem.title}</h3>
                 <p className="text-xs text-[#8B8B9A] mt-2 font-sans leading-relaxed">{selectedItem.caption}</p>
               </div>
@@ -84,3 +84,4 @@ export const Gallery: React.FC = () => {
     </div>
   );
 };
+

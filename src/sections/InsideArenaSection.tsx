@@ -112,22 +112,22 @@ export const InsideArenaSection: React.FC<InsideArenaSectionProps> = ({
         <div className="lg:col-span-5 space-y-6 z-20">
 
           {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#121218] border border-[#FF2E63]/30 text-[11px] font-mono text-[#FF2E63] uppercase tracking-widest shadow-[0_0_12px_rgba(255,46,99,0.2)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF2E63] animate-pulse" />
-            <span>INSIDE THE GAME</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[.06] border border-white/[.10] text-[11px] font-small-label text-[#A1A1A1] uppercase tracking-[0.18em]">
+            <span className="w-1 h-1 rounded-full bg-[#FF3D6E]" />
+            <span>Inside the game</span>
           </div>
 
           {/* Section Heading */}
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#F5F5FA] leading-tight">
-            INSIDE CYBERZONE <span className="text-glow-pink text-[#FF2E63]">ARENA</span>
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#F5F5F5] leading-[0.95] tracking-[-0.01em]">
+            Inside <span className="font-logo">CyberZone</span> Arena
           </h2>
 
           {/* Subheading Description */}
-          <p className="text-xs sm:text-sm text-[#8B8B9A] font-sans leading-relaxed">
-            Explore our esports sanctuary — 240Hz battle stations, untethered VR arenas, 4K OLED couch lounges &amp; in-desk refreshment delivery.
+          <p className="text-sm text-[#737373] font-sans leading-relaxed">
+            Explore our gaming sanctuary — 240Hz battle stations, untethered VR arenas, 4K OLED couch lounges &amp; in-desk refreshment delivery.
           </p>
 
-          {/* Two CTA Buttons Side-by-Side */}
+          {/* CTA Buttons */}
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <NeonButton
               variant="primary"
@@ -135,15 +135,15 @@ export const InsideArenaSection: React.FC<InsideArenaSectionProps> = ({
               icon={<Play className="w-4 h-4 fill-current" />}
               onClick={onOpenTourModal}
             >
-              VIEW CAFE TOUR
+              View café tour
             </NeonButton>
             <NeonButton
               variant="outline"
-              className="text-xs py-3 px-6 border-[#00E5FF]/50 text-[#00E5FF] hover:bg-[#00E5FF]/10"
+              className="text-xs py-3 px-6"
               icon={<ArrowRight className="w-4 h-4" />}
               onClick={() => navigate('/gallery')}
             >
-              GALLERY
+              Gallery
             </NeonButton>
           </div>
 
@@ -198,15 +198,13 @@ export const InsideArenaSection: React.FC<InsideArenaSectionProps> = ({
                     transition: 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease',
                     backfaceVisibility: 'hidden',
                   }}
-                  className={`absolute w-[260px] sm:w-[300px] lg:w-[320px] h-[370px] sm:h-[410px] rounded-3xl bg-[#121218]/95 border cursor-pointer overflow-hidden gpu-layer ${
+                  className={`absolute w-[260px] sm:w-[300px] lg:w-[320px] h-[370px] sm:h-[410px] rounded-3xl bg-[#151515] border cursor-pointer overflow-hidden gpu-layer ${
                     isCenter
-                      ? 'border-[#FF2E63] shadow-[0_0_45px_rgba(255,46,99,0.45)]'
-                      : 'border-white/10 hover:border-[#FF2E63]/50'
+                      ? 'border-white/[.22] shadow-[0_16px_48px_rgba(0,0,0,0.55)]'
+                      : 'border-white/[.06] hover:border-white/[.14]'
                   }`}
                 >
-                  {/* HUD Corner Brackets */}
-                  <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#FF2E63] rounded-tl-3xl z-20" />
-                  <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#FF2E63] rounded-br-3xl z-20" />
+                  {/* No HUD brackets */}
 
                   {/* Pure Clean Full-Height Cover Photo */}
                   <img
@@ -227,17 +225,17 @@ export const InsideArenaSection: React.FC<InsideArenaSectionProps> = ({
       <Modal isOpen={Boolean(selectedGalleryMedia)} onClose={() => setSelectedGalleryMedia(null)} maxWidth="4xl">
         {selectedGalleryMedia && (
           <div className="space-y-4">
-            <div className="relative rounded-2xl overflow-hidden border border-[#00E5FF]/40 shadow-2xl bg-black">
+            <div className="relative rounded-2xl overflow-hidden border border-white/[.10] shadow-2xl bg-black">
               <img src={selectedGalleryMedia.image} alt={selectedGalleryMedia.title} className="w-full h-auto max-h-[75vh] object-contain mx-auto" />
             </div>
             <div>
-              <span className="text-xs font-mono text-[#00E5FF] uppercase font-bold tracking-wider">{selectedGalleryMedia.category}</span>
+              <span className="text-xs font-small-label text-[#737373] uppercase tracking-[0.18em]">{selectedGalleryMedia.category}</span>
               <h3 className="font-display font-black text-2xl text-white uppercase mt-1">{selectedGalleryMedia.title}</h3>
               <p className="text-xs text-[#8B8B9A] mt-2 font-sans leading-relaxed">{selectedGalleryMedia.desc}</p>
             </div>
             <div className="pt-2 flex justify-end gap-3">
               <NeonButton variant="primary" onClick={() => { setSelectedGalleryMedia(null); navigate('/booking'); }}>
-                RESERVE THIS ZONE
+                Reserve this zone
               </NeonButton>
             </div>
           </div>

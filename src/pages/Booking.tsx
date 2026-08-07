@@ -94,9 +94,9 @@ export const Booking: React.FC = () => {
                 <div
                   className={`w-10 h-10 rounded-full font-mono font-bold text-xs flex items-center justify-center transition-all ${
                     isDone
-                      ? 'bg-[#00E5FF] text-black shadow-[0_0_15px_#00E5FF]'
+                      ? 'bg-[#F5F5F5] text-[#090909] '
                       : isCurrent
-                      ? 'bg-[#FF2E63] text-white shadow-[0_0_20px_#FF2E63] border-2 border-white'
+                      ? 'bg-[#FF2E63] text-white shadow-[var(--shadow-accent)] border-2 border-white'
                       : 'bg-[#121218] border border-white/20 text-[#8B8B9A]'
                   }`}
                 >
@@ -119,7 +119,7 @@ export const Booking: React.FC = () => {
             {/* STEP 1: SELECT STATION TYPE */}
             {step === 1 && (
               <GlassCard glow="pink" className="space-y-6">
-                <h3 className="font-display font-black text-xl text-white uppercase tracking-wide">
+                <h3 className="font-card-heading font-bold text-xl text-white uppercase tracking-wide">
                   Step 1: Choose Your Gaming Hardware
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -131,7 +131,7 @@ export const Booking: React.FC = () => {
                         onClick={() => setStationType(opt.type)}
                         className={`p-5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                           isSelected
-                            ? 'bg-[#FF2E63]/15 border-[#FF2E63] shadow-[0_0_20px_rgba(255,46,99,0.3)]'
+                            ? 'bg-[#FF3D6E]/12 border-[#FF2E63] '
                             : 'bg-[#0A0A0F] border-white/10 hover:border-white/30'
                         }`}
                       >
@@ -139,7 +139,7 @@ export const Booking: React.FC = () => {
                           <div className={`p-2.5 rounded-lg ${isSelected ? 'bg-[#FF2E63] text-white' : 'bg-[#121218] text-[#8B8B9A]'}`}>
                             {opt.icon}
                           </div>
-                          <span className="text-xs font-mono text-[#00E5FF] font-bold">₹{opt.rate} / hr</span>
+                          <span className="text-xs font-mono text-[#A1A1A1] font-bold">₹{opt.rate} / hr</span>
                         </div>
                         <div>
                           <h4 className="font-display font-bold text-base text-white uppercase">{opt.name}</h4>
@@ -171,7 +171,7 @@ export const Booking: React.FC = () => {
                     type="date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full sm:w-auto px-4 py-3 rounded-xl bg-[#0A0A0F] border border-white/20 text-sm font-mono text-white focus:border-[#9D4EDD]"
+                    className="w-full sm:w-auto px-4 py-3 rounded-xl bg-[#0A0A0F] border border-white/20 text-sm font-mono text-white focus:border-white/[.18]"
                   />
                 </div>
 
@@ -190,8 +190,8 @@ export const Booking: React.FC = () => {
                             isBooked
                               ? 'bg-[#121218]/50 border-white/5 text-gray-600 cursor-not-allowed line-through'
                               : isSelected
-                              ? 'bg-[#9D4EDD] text-white border-white shadow-[0_0_15px_#9D4EDD]'
-                              : 'bg-[#0A0A0F] border-white/10 text-[#8B8B9A] hover:text-white hover:border-[#9D4EDD]'
+                              ? 'bg-[#FF3D6E] text-white border-white '
+                              : 'bg-[#0A0A0F] border-white/10 text-[#8B8B9A] hover:text-white hover:border-white/[.18]'
                           }`}
                         >
                           {slot.label} {isBooked && '(BOOKED)'}
@@ -228,7 +228,7 @@ export const Booking: React.FC = () => {
                         onClick={() => setDurationHours(hr)}
                         className={`px-5 py-2.5 rounded-xl font-mono text-xs font-bold border transition-all ${
                           durationHours === hr
-                            ? 'bg-[#00E5FF] text-black border-white shadow-[0_0_15px_#00E5FF]'
+                            ? 'bg-[#F5F5F5] text-[#090909] border-white '
                             : 'bg-[#0A0A0F] border-white/10 text-[#8B8B9A] hover:text-white'
                         }`}
                       >
@@ -247,7 +247,7 @@ export const Booking: React.FC = () => {
                         onClick={() => setPlayerCount(cnt)}
                         className={`w-12 h-12 rounded-xl font-mono text-sm font-bold border transition-all ${
                           playerCount === cnt
-                            ? 'bg-[#FF2E63] text-white border-white shadow-[0_0_15px_#FF2E63]'
+                            ? 'bg-[#FF2E63] text-white border-white '
                             : 'bg-[#0A0A0F] border-white/10 text-[#8B8B9A] hover:text-white'
                         }`}
                       >
@@ -340,12 +340,12 @@ export const Booking: React.FC = () => {
             {/* STEP 5: CONFIRMATION SCREEN */}
             {step === 5 && (
               <GlassCard glow="pink" className="text-center py-12 space-y-6">
-                <div className="w-20 h-20 rounded-full bg-[#00E5FF]/20 border border-[#00E5FF] flex items-center justify-center mx-auto text-[#00E5FF] shadow-[0_0_30px_#00E5FF] animate-bounce">
+                <div className="w-20 h-20 rounded-full bg-white/[.06] border border-[#00E5FF] flex items-center justify-center mx-auto text-[#A1A1A1] shadow-[0_0_30px_#00E5FF] animate-bounce">
                   <CheckCircle className="w-10 h-10" />
                 </div>
 
                 <div>
-                  <span className="text-xs font-mono text-[#00E5FF] uppercase font-bold tracking-widest">
+                  <span className="text-xs font-mono text-[#A1A1A1] uppercase font-bold tracking-widest">
                     RESERVATION CONFIRMED
                   </span>
                   <h2 className="font-display font-black text-3xl sm:text-4xl text-white uppercase mt-1">
@@ -371,7 +371,7 @@ export const Booking: React.FC = () => {
                   </div>
                   <div className="flex justify-between pt-2 border-t border-white/10">
                     <span className="text-[#8B8B9A]">Total Amount:</span>
-                    <span className="text-[#00E5FF] font-bold text-sm">₹{totalPrice}</span>
+                    <span className="text-[#A1A1A1] font-bold text-sm">₹{totalPrice}</span>
                   </div>
                 </div>
 
@@ -407,7 +407,7 @@ export const Booking: React.FC = () => {
 
                 <div className="flex items-center justify-between pb-3 border-b border-white/10">
                   <span className="text-[#8B8B9A]">TIME SLOT</span>
-                  <span className="text-[#00E5FF] font-bold">{timeSlot}</span>
+                  <span className="text-[#A1A1A1] font-bold">{timeSlot}</span>
                 </div>
 
                 <div className="flex items-center justify-between pb-3 border-b border-white/10">
@@ -416,19 +416,19 @@ export const Booking: React.FC = () => {
                 </div>
 
                 <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                  <span className="text-[#8B8B9A]">PLAYERS</span>
+                  <span className="text-[#8B8B9A] font-small-label">PLAYERS</span>
                   <span className="text-white font-bold">{playerCount} Player(s)</span>
                 </div>
 
                 <div className="pt-2 flex items-baseline justify-between">
-                  <span className="text-sm font-bold text-white">TOTAL COST</span>
-                  <span className="font-display font-black text-3xl text-[#FF2E63] text-glow-pink">
+                  <span className="text-sm font-bold text-white font-small-label">TOTAL COST</span>
+                  <span className="font-price text-3xl text-[#FF3D6E]">
                     ₹{totalPrice}
                   </span>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#0A0A0F] border border-[#00E5FF]/30 text-[11px] font-mono text-[#00E5FF] flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-[#0A0A0F] border border-white/[.14] text-[11px] font-mono text-[#A1A1A1] flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
                 <span>Instant slot lock guarantee. Zero cancellation penalty up to 2 hours prior.</span>
               </div>
@@ -440,3 +440,4 @@ export const Booking: React.FC = () => {
     </div>
   );
 };
+

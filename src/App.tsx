@@ -19,6 +19,8 @@ import { Gallery } from './pages/Gallery';
 import { Booking } from './pages/Booking';
 import { Reviews } from './pages/Reviews';
 
+import { Preloader } from './components/Preloader';
+
 import { useUIStore } from './store/useUIStore';
 
 // Automatically scroll to the top of the page on route change
@@ -118,6 +120,9 @@ export const AppContent: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-[#0A0A0F] text-[#F5F5FA] selection:bg-[#FF2E63] selection:text-[#FFFFFF] font-sans antialiased overflow-x-hidden">
+      {/* Site Opening Preloader */}
+      <Preloader />
+
       <ScrollToTop />
       {/* Decorative vertical red rail on far left edge */}
       <div className="fixed top-0 bottom-0 left-0 w-[2px] bg-gradient-to-b from-[#FF2E63] via-[#9D4EDD] to-transparent z-40 opacity-70 shadow-[0_0_10px_#FF2E63]" />

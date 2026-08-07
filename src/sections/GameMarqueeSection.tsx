@@ -65,7 +65,7 @@ export const GameMarqueeSection: React.FC = () => {
       {/* SEARCHABLE LIBRARY CTA BUTTON */}
       <div className="mt-10 flex justify-center">
         <NeonButton variant="outline" icon={<ExternalLink className="w-4 h-4" />} onClick={() => navigate('/games')}>
-          EXPLORE FULL SEARCHABLE GAME LIBRARY
+          Explore full game library
         </NeonButton>
       </div>
     </section>

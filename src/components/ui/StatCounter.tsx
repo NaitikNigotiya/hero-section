@@ -43,10 +43,10 @@ export const StatCounter: React.FC<StatCounterProps> = ({
 
   return (
     <div ref={ref} className="flex flex-col items-center justify-center p-4">
-      <span className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-[#F5F5FA] tracking-tight text-glow-pink">
+      <span className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#FF3D6E] tracking-[-0.01em]">
         {prefix}{count}{suffix}
       </span>
-      <span className="mt-1 text-xs font-mono text-[#8B8B9A] uppercase tracking-wider text-center">
+      <span className="mt-2 text-[11px] font-small-label text-[#9D4EDD] uppercase tracking-[0.18em] text-center">
         {label}
       </span>
     </div>

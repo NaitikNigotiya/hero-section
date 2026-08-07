@@ -19,16 +19,20 @@ export const NeonButton: React.FC<NeonButtonProps> = ({
   href,
   ...props
 }) => {
-  const baseClasses = "inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full font-subheading font-bold text-xs tracking-wider uppercase transition-all duration-300 select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FF2E63]/50";
+  const baseClasses =
+    'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-button text-sm font-semibold tracking-wide transition-all duration-220 select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/20';
 
-  let variantClasses = "";
+  let variantClasses = '';
 
   if (variant === 'primary') {
-    variantClasses = "bg-gradient-to-r from-[#FF2E63] to-[#FF3D7F] text-white shadow-[0_0_20px_rgba(255,46,99,0.55)] hover:shadow-[0_0_35px_rgba(255,46,99,0.85)] border border-[#FF2E63]/60";
+    variantClasses =
+      'bg-[#FF3D6E] text-white hover:brightness-110 active:brightness-95 shadow-[0_4px_20px_rgba(255,61,110,0.22)]';
   } else if (variant === 'outline') {
-    variantClasses = "bg-[#121218]/80 text-[#F5F5FA] border border-[#FF2E63]/40 hover:border-[#FF2E63] hover:text-white shadow-[0_0_15px_rgba(255,46,99,0.2)] hover:shadow-[0_0_25px_rgba(255,46,99,0.5)] backdrop-blur-md";
+    variantClasses =
+      'bg-transparent text-[#F5F5F5] border border-white/[.14] hover:border-white/[.28] hover:bg-white/[.04] active:bg-white/[.02]';
   } else {
-    variantClasses = "bg-transparent text-[#8B8B9A] hover:text-[#00E5FF] hover:bg-white/[0.04]";
+    variantClasses =
+      'bg-transparent text-[#A1A1A1] hover:text-[#F5F5F5] hover:bg-white/[.04]';
   }
 
   if (asAnchor && href) {
@@ -42,8 +46,9 @@ export const NeonButton: React.FC<NeonButtonProps> = ({
 
   return (
     <motion.button
-      whileHover={{ scale: 1.03 }}
-      whileTap={{ scale: 0.97 }}
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ duration: 0.18, ease: [0.22, 0.61, 0.36, 1] }}
       className={`${baseClasses} ${variantClasses} ${className}`}
       {...props}
     >

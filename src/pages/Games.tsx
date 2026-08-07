@@ -128,7 +128,7 @@ export const Games: React.FC = () => {
   useInfiniteScroll(handleLoadMore, hasMore, loading);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-[#F5F5FA] pt-28 pb-24">
+    <div className="min-h-screen bg-[#090909] text-[#F5F5FA] pt-28 pb-24">
       <PageContainer>
 
         {/* Header */}
@@ -139,7 +139,7 @@ export const Games: React.FC = () => {
         />
 
         {/* Sticky Search & Filter Bar */}
-        <div className="sticky top-20 z-40 mb-10 p-4 rounded-2xl bg-[#121218]/90 border border-[#FF2E63]/30 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
+        <div className="sticky top-20 z-40 mb-10 p-4 rounded-2xl bg-[#151515]/90 border border-[#FF2E63]/30 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
           <div className="flex flex-col md:flex-row items-center gap-4">
 
             {/* Search Input */}
@@ -150,12 +150,12 @@ export const Games: React.FC = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search any game... Ghost of Tsushima, Zelda, Cyberpunk..."
-                className="w-full pl-12 pr-4 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-sm text-[#F5F5FA] placeholder-[#8B8B9A] focus:outline-none focus:border-[#FF2E63] focus:ring-1 focus:ring-[#FF2E63] transition-all font-mono"
+                className="w-full pl-12 pr-4 py-3 rounded-xl bg-[#090909] border border-white/10 text-sm text-[#F5F5FA] placeholder-[#8B8B9A] focus:outline-none focus:border-[#FF2E63] focus:ring-1 focus:ring-[#FF2E63] transition-all font-small-label"
               />
               {searchTerm && (
                 <button
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-[#8B8B9A] hover:text-white"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-button text-[#8B8B9A] hover:text-white"
                 >
                   CLEAR
                 </button>
@@ -168,7 +168,7 @@ export const Games: React.FC = () => {
               <select
                 value={genre}
                 onChange={(e) => setGenre(e.target.value)}
-                className="px-3.5 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-xs font-mono text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63]"
+                className="px-3.5 py-3 rounded-xl bg-[#090909] border border-white/10 text-xs font-small-label text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63]"
               >
                 <option value="">All Genres</option>
                 {IGDB_GENRES.map((g) => (
@@ -180,7 +180,7 @@ export const Games: React.FC = () => {
               <select
                 value={platform}
                 onChange={(e) => setPlatform(e.target.value)}
-                className="px-3.5 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-xs font-mono text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63]"
+                className="px-3.5 py-3 rounded-xl bg-[#090909] border border-white/10 text-xs font-small-label text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63]"
               >
                 <option value="">All Platforms</option>
                 {IGDB_PLATFORMS.map((p) => (
@@ -194,7 +194,7 @@ export const Games: React.FC = () => {
                 onChange={(e) => setOrdering(e.target.value)}
                 disabled={Boolean(debouncedSearch.trim())}
                 title={debouncedSearch.trim() ? 'Sort disabled during active text search' : ''}
-                className="px-3.5 py-3 rounded-xl bg-[#0A0A0F] border border-white/10 text-xs font-mono text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3.5 py-3 rounded-xl bg-[#090909] border border-white/10 text-xs font-small-label text-[#F5F5FA] focus:outline-none focus:border-[#FF2E63] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <option value="-rating">Top Rated</option>
                 <option value="-released">New Releases</option>
@@ -209,14 +209,14 @@ export const Games: React.FC = () => {
           <span>
             {debouncedSearch ? `SEARCH RESULTS FOR "${debouncedSearch.toUpperCase()}" (${games.length})` : `SHOWING ${games.length} TITLES`}
           </span>
-          <span className="text-[#00E5FF] flex items-center gap-1">
+          <span className="text-[#A1A1A1] flex items-center gap-1">
             <Sparkles className="w-3.5 h-3.5" /> Powered Live by IGDB
           </span>
         </div>
 
         {/* Error State */}
         {error && !loading ? (
-          <div className="text-center py-20 p-8 rounded-2xl bg-[#121218] border border-[#FF2E63]/30 max-w-lg mx-auto">
+          <div className="text-center py-20 p-8 rounded-2xl bg-[#151515] border border-[#FF2E63]/30 max-w-lg mx-auto">
             <ShieldAlert className="w-12 h-12 text-[#FF2E63] mx-auto mb-4" />
             <h3 className="font-display font-black text-xl text-white uppercase">Search Error</h3>
             <p className="text-xs text-[#8B8B9A] mt-2 font-mono">{error}</p>
@@ -238,12 +238,12 @@ export const Games: React.FC = () => {
           /* Loading Skeletons */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[...Array(8)].map((_, i) => (
-              <div key={i} className="h-96 rounded-2xl bg-[#121218] border border-white/10 animate-pulse" />
+              <div key={i} className="h-96 rounded-2xl bg-[#151515] border border-white/10 " />
             ))}
           </div>
         ) : (
           /* Empty Search Results */
-          <div className="text-center py-20 p-8 rounded-2xl bg-[#121218] border border-[#FF2E63]/30 max-w-lg mx-auto">
+          <div className="text-center py-20 p-8 rounded-2xl bg-[#151515] border border-[#FF2E63]/30 max-w-lg mx-auto">
             <Flame className="w-12 h-12 text-[#FF2E63] mx-auto mb-4 animate-bounce" />
             <h3 className="font-display font-black text-xl text-white uppercase">No Games Found</h3>
             <p className="text-xs text-[#8B8B9A] mt-2 font-mono">
@@ -269,3 +269,4 @@ export const Games: React.FC = () => {
     </div>
   );
 };
+

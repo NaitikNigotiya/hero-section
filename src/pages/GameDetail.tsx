@@ -145,7 +145,7 @@ export const GameDetail: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0A0A0F] pt-32 pb-24 text-center font-mono text-sm text-[#FF2E63]">
+      <div className="min-h-screen bg-[#090909] pt-32 pb-24 text-center font-mono text-sm text-[#FF2E63]">
         <PageContainer>
           LOADING GAME TELEMETRY &amp; MEDIA...
         </PageContainer>
@@ -155,7 +155,7 @@ export const GameDetail: React.FC = () => {
 
   if (error || !details) {
     return (
-      <div className="min-h-screen bg-[#0A0A0F] pt-32 pb-24 text-center">
+      <div className="min-h-screen bg-[#090909] pt-32 pb-24 text-center">
         <PageContainer className="max-w-lg">
           <ShieldAlert className="w-12 h-12 text-[#FF2E63] mx-auto mb-4" />
           <h2 className="font-display font-black text-2xl text-white uppercase">Game Telemetry Not Found</h2>
@@ -180,7 +180,7 @@ export const GameDetail: React.FC = () => {
     || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80';
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-[#F5F5FA] pt-28 pb-24">
+    <div className="min-h-screen bg-[#090909] text-[#F5F5FA] pt-28 pb-24">
       <PageContainer>
 
         {/* Back Navigation Button */}
@@ -213,7 +213,7 @@ export const GameDetail: React.FC = () => {
             
             {/* Cover Poster Art */}
             {details.cover_url && (
-              <div className="w-full md:w-56 shrink-0 h-80 sm:h-84 rounded-2xl overflow-hidden border-2 border-[#FF2E63]/50 shadow-[0_0_25px_rgba(255,46,99,0.3)] bg-[#121218] group relative">
+              <div className="w-full md:w-56 shrink-0 h-80 sm:h-84 rounded-2xl overflow-hidden border-2 border-[#FF2E63]/50  bg-[#151515] group relative">
                 <img
                   src={details.cover_url}
                   alt={details.name}
@@ -235,8 +235,8 @@ export const GameDetail: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
                 {/* Franchise Badge */}
                 {details.franchise && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#121218] border border-[#00E5FF]/40 text-[#00E5FF]">
-                    <Layers className="w-3.5 h-3.5 text-[#00E5FF]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#151515] border border-white/[.10]">
+                    <Layers className="w-3.5 h-3.5 text-[#A1A1A1]" />
                     <span>{details.franchise}</span>
                   </span>
                 )}
@@ -261,7 +261,7 @@ export const GameDetail: React.FC = () => {
 
                 {/* Total Score */}
                 {details.total_rating && (
-                  <span className="px-3 py-1 rounded bg-[#00E5FF]/20 text-[#00E5FF] border border-[#00E5FF]/50 font-bold flex items-center gap-1">
+                  <span className="px-3 py-1 rounded bg-white/[.06] text-[#A1A1A1] border border-white/[.10]">
                     <Sparkles className="w-3 h-3" /> TOTAL {Math.round(details.total_rating)}/100
                   </span>
                 )}
@@ -281,12 +281,12 @@ export const GameDetail: React.FC = () => {
               {/* Genre Pills */}
               <div className="flex flex-wrap gap-2 pt-2">
                 {details.genres?.map((g) => (
-                  <span key={g.id} className="px-3 py-1 rounded-full bg-[#1A1A22] border border-[#FF2E63]/40 text-xs font-mono text-[#FF2E63]">
+                  <span key={g.id} className="px-3 py-1 rounded-full bg-[#181818] border border-[#FF2E63]/40 text-xs font-small-label text-[#FF2E63]">
                     {g.name}
                   </span>
                 ))}
                 {details.game_modes?.slice(0, 3).map((mode) => (
-                  <span key={mode} className="px-3 py-1 rounded-full bg-[#1A1A22] border border-[#00E5FF]/40 text-xs font-mono text-[#00E5FF]">
+                  <span key={mode} className="px-3 py-1 rounded-full bg-[#181818] border border-white/[.10]">
                     {mode}
                   </span>
                 ))}
@@ -299,7 +299,7 @@ export const GameDetail: React.FC = () => {
                 </NeonButton>
 
                 {hasVideos && (
-                  <a href="#trailer-section" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#121218] border border-[#00E5FF]/40 text-xs font-subheading font-bold text-[#00E5FF] uppercase hover:bg-[#00E5FF]/10 transition-colors">
+                  <a href="#trailer-section" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#151515] border border-white/[.10]">
                     <Play className="w-4 h-4 fill-current" /> WATCH TRAILERS ({details.videos.length})
                   </a>
                 )}
@@ -329,7 +329,7 @@ export const GameDetail: React.FC = () => {
                   <Film className="w-5 h-5 text-[#FF2E63]" /> Video Showcase &amp; Trailers
                 </h3>
 
-                <div className="relative rounded-2xl overflow-hidden border border-[#00E5FF]/30 shadow-2xl bg-black aspect-video">
+                <div className="relative rounded-2xl overflow-hidden border border-white/[.10]">
                   <iframe
                     key={selectedVideo?.video_id}
                     src={selectedVideo?.embed_url}
@@ -349,8 +349,8 @@ export const GameDetail: React.FC = () => {
                         onClick={() => setSelectedVideo(v)}
                         className={`px-3 py-1.5 rounded-lg text-[11px] font-mono transition-colors border ${
                           selectedVideo?.video_id === v.video_id
-                            ? 'bg-[#00E5FF]/20 border-[#00E5FF] text-[#00E5FF] font-bold'
-                            : 'bg-[#121218] border-white/10 text-[#8B8B9A] hover:border-[#00E5FF]/50 hover:text-white'
+                            ? 'bg-white/[.10] border-white/[.22] text-white'
+                            : 'bg-transparent border-white/[.08] text-[#737373] hover:text-white hover:border-white/[.18]'
                         }`}
                       >
                         {v.name}
@@ -361,39 +361,39 @@ export const GameDetail: React.FC = () => {
               </GlassCard>
             )}
 
-            {/* Detailed Overview & Storyline */}
-            <GlassCard glow="pink" className="space-y-4">
+            {/* Overview & Storyline */}
+            <GlassCard className="space-y-4">
               <h3 className="font-display font-black text-xl text-white uppercase tracking-wide">
                 Overview &amp; Storyline
               </h3>
-              <p className="text-xs sm:text-sm text-[#8B8B9A] font-sans leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#A1A1A1] font-sans leading-relaxed">
                 {details.summary || 'No overview provided.'}
               </p>
 
               {/* Collapsible Storyline */}
               {details.storyline && (
                 <div className="mt-6 pt-4 border-t border-white/10 space-y-2">
-                  <h4 className="font-display font-bold text-sm text-[#00E5FF] uppercase tracking-wide flex items-center gap-1.5">
+                  <h4 className="font-display font-bold text-sm text-[#A1A1A1] uppercase tracking-wide flex items-center gap-1.5">
                     <BookOpen className="w-4 h-4" /> Narrative Storyline
                   </h4>
-                  <div className={`text-xs text-[#8B8B9A] font-sans leading-relaxed ${!expandStoryline ? 'line-clamp-4' : ''}`}>
+                  <div className={`text-xs text-[#737373] font-sans leading-relaxed ${!expandStoryline ? 'line-clamp-4' : ''}`}>
                     {details.storyline}
                   </div>
                   <button
                     onClick={() => setExpandStoryline(!expandStoryline)}
-                    className="inline-flex items-center gap-1 text-xs font-mono text-[#FF2E63] hover:underline pt-1"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#A1A1A1] hover:text-white transition-colors pt-1"
                   >
-                    {expandStoryline ? <>COLLAPSE STORYLINE <ChevronUp className="w-3.5 h-3.5" /></> : <>READ FULL STORYLINE <ChevronDown className="w-3.5 h-3.5" /></>}
+                    {expandStoryline ? <>Collapse storyline <ChevronUp className="w-3.5 h-3.5" /></> : <>Read full storyline <ChevronDown className="w-3.5 h-3.5" /></>}
                   </button>
                 </div>
               )}
 
-              {/* Keywords Tag Cloud */}
+              {/* Keywords */}
               {details.keywords && details.keywords.length > 0 && (
                 <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-1.5 items-center">
-                  <Tag className="w-3.5 h-3.5 text-[#8B8B9A]" />
+                  <Tag className="w-3.5 h-3.5 text-[#737373]" />
                   {details.keywords.map((kw) => (
-                    <span key={kw} className="px-2 py-0.5 rounded bg-[#1A1A22] text-[10px] font-mono text-[#8B8B9A]">
+                    <span key={kw} className="px-2 py-0.5 rounded bg-[#181818] text-[10px] font-mono text-[#737373]">
                       #{kw}
                     </span>
                   ))}
@@ -401,11 +401,12 @@ export const GameDetail: React.FC = () => {
               )}
             </GlassCard>
 
+
             {/* Screenshot & Artwork Gallery */}
             {(hasScreenshots || hasArtworks) && (
               <GlassCard glow="cyan" className="space-y-4">
                 <h3 className="font-display font-black text-xl text-white uppercase tracking-wide flex items-center gap-2">
-                  <ImageIcon className="w-5 h-5 text-[#00E5FF]" /> Screenshot &amp; Artwork Gallery
+                  <ImageIcon className="w-5 h-5 text-[#A1A1A1]" /> Screenshot &amp; Artwork Gallery
                 </h3>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -414,10 +415,10 @@ export const GameDetail: React.FC = () => {
                     <div
                       key={art.id}
                       onClick={() => setSelectedMedia({ url: art.original_url || art.url, title: 'Artwork' })}
-                      className="relative h-36 rounded-xl overflow-hidden border border-white/10 hover:border-[#00E5FF] transition-all cursor-pointer group"
+                      className="relative h-36 rounded-xl overflow-hidden border border-white/10 hover:border-white/[.10]"
                     >
                       <img src={art.url} alt="Artwork" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                      <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-black/70 text-[9px] font-mono text-[#00E5FF]">ARTWORK</span>
+                      <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-black/70 text-[9px] font-mono text-[#A1A1A1]">ARTWORK</span>
                     </div>
                   ))}
 
@@ -439,27 +440,27 @@ export const GameDetail: React.FC = () => {
             {((details.dlcs && details.dlcs.length > 0) || (details.expansions && details.expansions.length > 0)) && (
               <GlassCard glow="purple" className="space-y-4">
                 <h3 className="font-display font-black text-lg text-white uppercase tracking-wide flex items-center gap-2">
-                  <Package className="w-5 h-5 text-[#9D4EDD]" /> DLCs &amp; Expansions
+                  <Package className="w-5 h-5 text-[#A1A1A1]" /> DLCs &amp; Expansions
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {details.dlcs?.map((dlc) => (
                     <div
                       key={dlc.id}
                       onClick={() => navigate(`/games/${dlc.id}`)}
-                      className="p-3 rounded-xl bg-[#121218] border border-white/10 hover:border-[#9D4EDD] transition-colors cursor-pointer flex items-center justify-between"
+                      className="p-3 rounded-xl bg-[#151515] border border-white/10 hover:border-white/[.10] transition-colors cursor-pointer flex items-center justify-between"
                     >
                       <span className="text-xs font-mono text-white font-bold truncate">{dlc.name}</span>
-                      <span className="text-[10px] font-mono text-[#9D4EDD] shrink-0">DLC</span>
+                      <span className="text-[10px] font-mono text-[#A1A1A1] shrink-0">DLC</span>
                     </div>
                   ))}
                   {details.expansions?.map((exp) => (
                     <div
                       key={exp.id}
                       onClick={() => navigate(`/games/${exp.id}`)}
-                      className="p-3 rounded-xl bg-[#121218] border border-white/10 hover:border-[#00E5FF] transition-colors cursor-pointer flex items-center justify-between"
+                      className="p-3 rounded-xl bg-[#151515] border border-white/10 hover:border-white/[.10]"
                     >
                       <span className="text-xs font-mono text-white font-bold truncate">{exp.name}</span>
-                      <span className="text-[10px] font-mono text-[#00E5FF] shrink-0">EXPANSION</span>
+                      <span className="text-[10px] font-mono text-[#A1A1A1] shrink-0">EXPANSION</span>
                     </div>
                   ))}
                 </div>
@@ -499,7 +500,7 @@ export const GameDetail: React.FC = () => {
 
             {/* Telemetry Brief GlassCard */}
             <GlassCard glow="cyan">
-              <h4 className="font-display font-black text-base text-white uppercase tracking-wider mb-4 border-l-2 border-[#00E5FF] pl-2.5">
+              <h4 className="font-display font-black text-base text-white uppercase tracking-wider mb-4 border-l-2 border-white/[.10]">
                 Telemetry Brief
               </h4>
 
@@ -560,7 +561,7 @@ export const GameDetail: React.FC = () => {
                 {details.themes && details.themes.length > 0 && (
                   <div>
                     <span className="text-[#8B8B9A] block">THEMES</span>
-                    <span className="text-[#00E5FF]">{details.themes.join(', ')}</span>
+                    <span className="text-[#A1A1A1]">{details.themes.join(', ')}</span>
                   </div>
                 )}
 
@@ -569,7 +570,7 @@ export const GameDetail: React.FC = () => {
                   <span className="text-[#8B8B9A] block">PLATFORMS</span>
                   <div className="flex flex-wrap gap-1.5 mt-1.5">
                     {details.platforms?.map((p) => (
-                      <span key={p.id} className="px-2 py-0.5 rounded bg-[#1A1A22] border border-white/10 text-[10px] text-[#00E5FF]">
+                      <span key={p.id} className="px-2 py-0.5 rounded bg-[#181818] border border-white/10 text-[10px] text-[#A1A1A1]">
                         {p.name}
                       </span>
                     ))}
@@ -587,8 +588,8 @@ export const GameDetail: React.FC = () => {
             {/* Official Links Section */}
             {details.websites && details.websites.length > 0 && (
               <GlassCard glow="purple">
-                <h4 className="font-display font-black text-base text-[#F5F5FA] uppercase tracking-wider mb-4 border-l-2 border-[#9D4EDD] pl-2.5 flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-[#9D4EDD]" /> Official Hub Links
+                <h4 className="font-display font-black text-base text-[#F5F5FA] uppercase tracking-wider mb-4 border-l-2 border-white/[.10] pl-2.5 flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-[#A1A1A1]" /> Official Hub Links
                 </h4>
 
                 <div className="flex flex-col gap-2 font-mono text-xs">
@@ -598,7 +599,7 @@ export const GameDetail: React.FC = () => {
                       href={w.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="p-2.5 rounded-xl bg-[#121218] border border-white/10 hover:border-[#9D4EDD] hover:text-[#9D4EDD] transition-colors flex items-center justify-between text-[#8B8B9A]"
+                      className="p-2.5 rounded-xl bg-[#151515] border border-white/10 hover:border-white/[.10] hover:text-[#A1A1A1] transition-colors flex items-center justify-between text-[#8B8B9A]"
                     >
                       <span>{w.category}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -628,3 +629,4 @@ export const GameDetail: React.FC = () => {
     </div>
   );
 };
+

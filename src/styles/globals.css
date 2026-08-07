@@ -2,14 +2,148 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Design Tokens ──────────────────────────────────────────────────────── */
 :root {
   color-scheme: dark;
-  --gradient-hero: radial-gradient(ellipse at 60% 40%, rgba(157,78,221,0.25), transparent 60%),
-                    radial-gradient(ellipse at 20% 80%, rgba(255,46,99,0.20), transparent 55%);
-  --gradient-cta: linear-gradient(90deg, #FF2E63 0%, #FF3D7F 100%);
-  --glow-pink: 0 0 20px rgba(255,46,99,0.55), 0 0 60px rgba(255,46,99,0.25);
-  --glow-purple: 0 0 20px rgba(157,78,221,0.5), 0 0 50px rgba(157,78,221,0.2);
+
+  /* Colors */
+  --bg:            #090909;
+  --surface:       #111111;
+  --surface-2:     #151515;
+  --card:          #181818;
+  --accent:        #FF3D6E;   /* rose-pink — primary CTAs */
+  --accent-2:      #9D4EDD;   /* purple — secondary labels, badges */
+  --accent-amber:  #F59E0B;   /* amber — ratings, stars */
+  --text-primary:  #F5F5F5;
+  --text-secondary:#A1A1A1;
+  --text-muted:    #737373;
+  --border:        rgba(255,255,255,0.08);
+  --border-hover:  rgba(255,255,255,0.18);
+
+  /* Shadows (elevation, no neon) */
+  --shadow-card:   0 1px 3px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  --shadow-hover:  0 4px 12px rgba(0,0,0,.35), 0 16px 40px rgba(0,0,0,.35);
+  --shadow-accent: 0 4px 20px rgba(255,61,110,.22);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(.22,.61,.36,1);
+
+  /* Font families */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-ui:      'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-label:   'Space Grotesk', sans-serif;
 }
+
+/* ─── Concentric Ripple Loader ────────────────────────────────────────────── */
+.ripple-loader {
+  --size: 240px;
+  --duration: 2s;
+  --logo-color: #FF3D6E;
+  --background: linear-gradient(
+    0deg,
+    rgba(255, 61, 110, 0.08) 0%,
+    rgba(157, 78, 221, 0.08) 100%
+  );
+  height: var(--size);
+  aspect-ratio: 1;
+  position: relative;
+}
+
+.ripple-loader .box {
+  position: absolute;
+  background: var(--background);
+  border-radius: 50%;
+  border-top: 1px solid rgba(255, 61, 110, 0.8);
+  box-shadow: rgba(0, 0, 0, 0.4) 0px 10px 20px 0px;
+  backdrop-filter: blur(5px);
+  animation: ripple var(--duration) infinite ease-in-out;
+}
+
+.ripple-loader .box:nth-child(1) {
+  inset: 40%;
+  z-index: 99;
+}
+
+.ripple-loader .box:nth-child(2) {
+  inset: 30%;
+  z-index: 98;
+  border-color: rgba(255, 61, 110, 0.6);
+  animation-delay: 0.2s;
+}
+
+.ripple-loader .box:nth-child(3) {
+  inset: 20%;
+  z-index: 97;
+  border-color: rgba(157, 78, 221, 0.5);
+  animation-delay: 0.4s;
+}
+
+.ripple-loader .box:nth-child(4) {
+  inset: 10%;
+  z-index: 96;
+  border-color: rgba(157, 78, 221, 0.3);
+  animation-delay: 0.6s;
+}
+
+.ripple-loader .box:nth-child(5) {
+  inset: 0%;
+  z-index: 95;
+  border-color: rgba(255, 255, 255, 0.1);
+  animation-delay: 0.8s;
+}
+
+.ripple-loader .logo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.ripple-loader .logo svg {
+  color: var(--logo-color);
+  stroke: var(--logo-color);
+  width: 28px;
+  height: 28px;
+  opacity: 0.9;
+  filter: drop-shadow(0 2px 10px rgba(255, 61, 110, 0.45));
+  animation: color-change var(--duration) infinite ease-in-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 10px 10px 0px;
+  }
+  50% {
+    transform: scale(1.22);
+    box-shadow: rgba(255, 61, 110, 0.25) 0px 20px 30px 0px;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 10px 10px 0px;
+  }
+}
+
+@keyframes color-change {
+  0% {
+    color: #FF3D6E;
+    stroke: #FF3D6E;
+    fill: #FF3D6E;
+  }
+  50% {
+    color: #9D4EDD;
+    stroke: #9D4EDD;
+    fill: #9D4EDD;
+  }
+  100% {
+    color: #FF3D6E;
+    stroke: #FF3D6E;
+    fill: #FF3D6E;
+  }
+}
+
 
 @layer base {
   html {
@@ -20,13 +154,15 @@
   }
 
   body {
-    background-color: #0A0A0F;
-    color: #F5F5FA;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.6;
     overflow-x: hidden;
   }
 
-  /* Universal Hardware Acceleration Utilities */
+  /* GPU acceleration */
   .gpu-layer,
   .gpu-accelerate {
     will-change: transform;
@@ -35,71 +171,93 @@
     perspective: 1000px;
   }
 
-  .font-display {
-    font-family: 'Rajdhani', 'Orbitron', sans-serif;
-  }
-
+  /* ── Display / Logo — Bebas Neue ──────────────────── */
+  .font-display,
+  .font-logo,
   .font-heading {
-    font-family: 'Orbitron', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 400; /* Bebas Neue has one weight */
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    text-transform: uppercase;
   }
 
+  /* ── UI Default — Inter ───────────────────────────── */
+  .font-nav {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.9375rem; /* 15px */
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .font-button,
+  .font-btn {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    /* No forced text-transform — use Sentence Case */
+  }
+
+  .font-card,
+  .font-card-heading,
   .font-subheading {
-    font-family: 'Chakra Petch', sans-serif;
+    font-family: var(--font-ui);
+    font-weight: 700;
   }
 
-  .font-tech {
-    font-family: 'Share Tech Mono', monospace;
+  .font-price {
+    font-family: var(--font-ui);
+    font-weight: 800;
+  }
+
+  /* ── Labels — Space Grotesk ───────────────────────── */
+  .font-small-label,
+  .font-label,
+  .font-tech,
+  .font-mono {
+    font-family: var(--font-label);
+    font-weight: 600;
+    font-size: 0.75rem; /* 12px */
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ── Paragraph ────────────────────────────────────── */
+  .font-body {
+    font-family: var(--font-ui);
+    font-size: 1.125rem; /* 18px */
+    font-weight: 400;
+    line-height: 1.7;
+    color: #B5B5B5;
+  }
+
+  /* ── Caption ──────────────────────────────────────── */
+  .font-caption {
+    font-family: var(--font-ui);
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    color: #888888;
   }
 }
 
-/* Animated Grid Lines Background */
+
+/* Subtle grid background — very faint */
 .bg-cyber-grid {
   background-size: 40px 40px;
   background-image: 
-    linear-gradient(to right, rgba(255, 46, 99, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 46, 99, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
 }
 
-/* Text glow utilities */
-.text-glow-pink {
-  text-shadow: 0 0 15px rgba(255, 46, 99, 0.6), 0 0 35px rgba(255, 46, 99, 0.3);
-}
+/* Text glow — disabled (no-op, kept for class compatibility) */
+.text-glow-pink  { /* removed */ }
+.text-glow-purple { /* removed */ }
+.text-stroke-cyber { /* removed */ }
 
-.text-glow-purple {
-  text-shadow: 0 0 15px rgba(157, 78, 221, 0.6), 0 0 35px rgba(157, 78, 221, 0.3);
-}
-
-/* Glitch Flicker Keyframe Animation */
-@keyframes glitch-flicker {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-  15% {
-    opacity: 0.85;
-    transform: translate3d(-2px, 1px, 0) skewX(2deg);
-  }
-  30% {
-    opacity: 1;
-    transform: translate3d(2px, -1px, 0) skewX(-2deg);
-  }
-  45% {
-    opacity: 0.9;
-    transform: translate3d(-1px, 2px, 0);
-  }
-  60% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.glitch-hover:hover {
-  animation: glitch-flicker 200ms ease-in-out;
-}
+/* Glitch — disabled */
+.glitch-hover:hover { /* removed */ }
 
 /* Vertical Text Utility */
 .writing-mode-vertical {
@@ -107,24 +265,14 @@
   transform: rotate(180deg);
 }
 
-/* Custom Cyber Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0A0A0F;
-}
-
+/* Scrollbar — neutral dark */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #090909; }
 ::-webkit-scrollbar-thumb {
-  background: #121218;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 46, 99, 0.35);
+  background: #2a2a2a;
+  border-radius: 3px;
 }
-
-::-webkit-scrollbar-thumb:hover {
-  background: #FF2E63;
-}
+::-webkit-scrollbar-thumb:hover { background: #3d3d3d; }
 
 /* Continuous Marquee CSS Animations — Butter-Smooth 60/120 FPS GPU Composite Layers */
 @keyframes marquee-left {

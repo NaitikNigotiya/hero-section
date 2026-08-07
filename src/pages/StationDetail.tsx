@@ -39,9 +39,9 @@ export const StationDetail: React.FC = () => {
 
   if (!station) {
     return (
-      <div className="min-h-screen bg-[#0A0A0F] pt-32 pb-24 text-center text-[#F5F5FA]">
+      <div className="min-h-screen bg-[#090909] pt-32 pb-24 text-center text-[#F5F5FA]">
         <PageContainer className="max-w-lg">
-          <Zap className="w-12 h-12 text-[#FF2E63] mx-auto mb-4 animate-pulse" />
+          <Zap className="w-12 h-12 text-[#FF2E63] mx-auto mb-4 " />
           <h2 className="font-display font-black text-2xl text-white uppercase">Station Telemetry Not Found</h2>
           <p className="text-xs text-[#8B8B9A] mt-2 font-mono">The requested gaming station slug could not be located in our hardware arsenal.</p>
           <button
@@ -69,22 +69,22 @@ export const StationDetail: React.FC = () => {
 
   const otherStations = STATIONS_DATA.filter((s) => s.id !== station.id);
 
-  let accentBorder = "border-[#FF2E63]";
-  let accentText = "text-[#FF2E63]";
-  let accentBg = "bg-[#FF2E63]";
+  let accentBorder = "border-[#FF3D6E]";
+  let accentText = "text-[#FF3D6E]";
+  let accentBg = "bg-[#FF3D6E]";
 
   if (station.glow === 'purple') {
-    accentBorder = "border-[#9D4EDD]";
-    accentText = "text-[#9D4EDD]";
-    accentBg = "bg-[#9D4EDD]";
+    accentBorder = "border-white/[.10]";
+    accentText = "text-[#A1A1A1]";
+    accentBg = "bg-[#FF3D6E]";
   } else if (station.glow === 'cyan') {
-    accentBorder = "border-[#00E5FF]";
-    accentText = "text-[#00E5FF]";
-    accentBg = "bg-[#00E5FF]";
+    accentBorder = "border-white/[.10]";
+    accentText = "text-[#A1A1A1]";
+    accentBg = "bg-[#FF3D6E]";
   }
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-[#F5F5FA] pt-28 pb-24">
+    <div className="min-h-screen bg-[#090909] text-[#F5F5FA] pt-28 pb-24">
       <PageContainer>
 
         {/* Back Navigation Button */}
@@ -130,7 +130,7 @@ export const StationDetail: React.FC = () => {
               
               {/* Badges Row */}
               <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-                <span className={`px-3 py-1 rounded-full bg-[#121218] border ${accentBorder} ${accentText} font-bold`}>
+                <span className={`px-3 py-1 rounded-full bg-[#151515] border ${accentBorder} ${accentText} font-bold`}>
                   {station.category}
                 </span>
 
@@ -138,7 +138,7 @@ export const StationDetail: React.FC = () => {
                   {station.price}
                 </span>
 
-                <span className="px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/40 text-[#00E5FF] font-bold">
+                <span className="px-3 py-1 rounded-full bg-white/[.06] border border-white/[.10]">
                   {station.availability}
                 </span>
               </div>
@@ -160,7 +160,7 @@ export const StationDetail: React.FC = () => {
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {station.specs.slice(0, 4).map((spec, idx) => (
-                    <div key={idx} className="px-3 py-1.5 rounded-xl bg-[#121218] border border-white/10 text-xs font-mono flex items-center gap-2">
+                    <div key={idx} className="px-3 py-1.5 rounded-xl bg-[#151515] border border-white/10 text-xs font-mono flex items-center gap-2">
                       <span className="text-[#8B8B9A]">{spec.label}:</span>
                       <span className="text-white font-bold">{spec.value}</span>
                     </div>
@@ -181,7 +181,7 @@ export const StationDetail: React.FC = () => {
 
                 <NeonButton
                   variant="outline"
-                  className="py-3 px-6 text-xs border-[#00E5FF]/50 text-[#00E5FF] hover:bg-[#00E5FF]/10"
+                  className="py-3 px-6 text-xs border-white/[.10]"
                   icon={<ImageIcon className="w-4 h-4" />}
                   onClick={() => navigate('/gallery')}
                 >
@@ -206,12 +206,12 @@ export const StationDetail: React.FC = () => {
                 <h3 className="font-display font-black text-xl text-white uppercase tracking-wide flex items-center gap-2">
                   <Cpu className={`w-5 h-5 ${accentText}`} /> Station Hardware Specifications
                 </h3>
-                <span className="text-xs font-mono text-[#00E5FF]">VERIFIED 2026 SPECS</span>
+                <span className="text-xs font-mono text-[#A1A1A1]">VERIFIED 2026 SPECS</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {station.specs.map((spec, idx) => (
-                  <div key={idx} className="p-3.5 rounded-xl bg-[#121218] border border-white/10 flex flex-col justify-between">
+                  <div key={idx} className="p-3.5 rounded-xl bg-[#151515] border border-white/10 flex flex-col justify-between">
                     <span className="text-[11px] font-mono text-[#8B8B9A] uppercase tracking-wider block mb-1">
                       {spec.label}
                     </span>
@@ -226,13 +226,13 @@ export const StationDetail: React.FC = () => {
             {/* Station Features & Amenities */}
             <GlassCard glow="cyan" className="space-y-4">
               <h3 className="font-display font-black text-xl text-white uppercase tracking-wide flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#00E5FF]" /> Station Amenities &amp; Vibe
+                <Sparkles className="w-5 h-5 text-[#A1A1A1]" /> Station Amenities &amp; Vibe
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {station.features.map((feat, idx) => (
-                  <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-[#121218] border border-white/10">
-                    <CheckCircle2 className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
+                  <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-[#151515] border border-white/10">
+                    <CheckCircle2 className="w-4 h-4 text-[#A1A1A1] shrink-0 mt-0.5" />
                     <span className="text-xs text-[#F5F5FA] font-sans leading-relaxed">
                       {feat}
                     </span>
@@ -245,7 +245,7 @@ export const StationDetail: React.FC = () => {
             {station.gallery && station.gallery.length > 0 && (
               <GlassCard glow="purple" className="space-y-4">
                 <h3 className="font-display font-black text-xl text-white uppercase tracking-wide flex items-center gap-2">
-                  <ImageIcon className="w-5 h-5 text-[#9D4EDD]" /> Station Photo Gallery
+                  <ImageIcon className="w-5 h-5 text-[#A1A1A1]" /> Station Photo Gallery
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -253,7 +253,7 @@ export const StationDetail: React.FC = () => {
                     <div
                       key={idx}
                       onClick={() => setSelectedImage(imgUrl)}
-                      className="h-40 rounded-xl overflow-hidden border border-white/10 hover:border-[#9D4EDD] transition-all cursor-pointer group relative"
+                      className="h-40 rounded-xl overflow-hidden border border-white/10 hover:border-white/[.10] transition-all cursor-pointer group relative"
                     >
                       <img src={imgUrl} alt={`Station Gallery ${idx}`} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                       <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-xs font-mono text-white">
@@ -272,24 +272,24 @@ export const StationDetail: React.FC = () => {
 
             {/* Booking Sidebar GlassCard */}
             <GlassCard glow={station.glow} className="space-y-6">
-              <h4 className="font-display font-black text-base text-white uppercase tracking-wider border-l-2 border-[#FF2E63] pl-2.5">
+              <h4 className="font-card-heading font-bold text-base text-white uppercase tracking-wider border-l-2 border-[#FF2E63] pl-2.5">
                 Reserve Station
               </h4>
 
-              <div className="space-y-4 text-xs font-mono">
-                <div className="p-3 rounded-xl bg-[#0A0A0F] border border-white/10 flex items-center justify-between">
-                  <span className="text-[#8B8B9A]">RATE</span>
-                  <span className="text-[#FF2E63] font-bold text-sm">{station.price}</span>
+              <div className="space-y-4 text-xs">
+                <div className="p-3 rounded-xl bg-[#090909] border border-white/10 flex items-center justify-between">
+                  <span className="text-[#8B8B9A] font-small-label">RATE</span>
+                  <span className="text-[#FF2E63] font-price text-sm">{station.price}</span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-[#0A0A0F] border border-white/10 flex items-center justify-between">
-                  <span className="text-[#8B8B9A]">AVAILABILITY</span>
-                  <span className="text-[#00E5FF] font-bold">{station.availability}</span>
+                <div className="p-3 rounded-xl bg-[#090909] border border-white/10 flex items-center justify-between">
+                  <span className="text-[#8B8B9A] font-small-label">AVAILABILITY</span>
+                  <span className="text-[#A1A1A1] font-small-label font-bold">{station.availability}</span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-[#0A0A0F] border border-white/10 flex items-center justify-between">
-                  <span className="text-[#8B8B9A]">LOCATION</span>
-                  <span className="text-white font-bold">CyberZone Arena, Bangalore</span>
+                <div className="p-3 rounded-xl bg-[#090909] border border-white/10 flex items-center justify-between">
+                  <span className="text-[#8B8B9A] font-small-label">LOCATION</span>
+                  <span className="text-white font-small-label font-bold">CyberZone Arena, Bangalore</span>
                 </div>
               </div>
 
@@ -306,7 +306,7 @@ export const StationDetail: React.FC = () => {
             {/* Location & Support */}
             <GlassCard glow="cyan" className="space-y-3 text-xs font-mono text-[#8B8B9A]">
               <div className="flex items-center gap-2 text-white font-bold font-display text-sm uppercase">
-                <MapPin className="w-4 h-4 text-[#00E5FF]" /> Station Walk-in Info
+                <MapPin className="w-4 h-4 text-[#A1A1A1]" /> Station Walk-in Info
               </div>
               <p>
                 Walk-ins are welcome daily from 10:00 AM to 02:00 AM. Advance online reservations guarantee zero wait time during peak evening hours (6 PM – 11 PM).
@@ -344,3 +344,4 @@ export const StationDetail: React.FC = () => {
     </div>
   );
 };
+
