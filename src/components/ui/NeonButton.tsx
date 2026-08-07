@@ -20,7 +20,7 @@ export const NeonButton: React.FC<NeonButtonProps> = ({
   ...props
 }) => {
   const baseClasses =
-    'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-button text-sm font-semibold tracking-wide transition-all duration-220 select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/20';
+    'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-button text-sm font-bold tracking-wide transition-all duration-220 select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/20';
 
   let variantClasses = '';
 

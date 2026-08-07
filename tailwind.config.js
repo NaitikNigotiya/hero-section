@@ -36,37 +36,46 @@ export default {
         'border-hover':  'rgba(255,255,255,0.18)',
       },
       fontFamily: {
-        // Display & Headings — Outfit / Space Grotesk: section titles, headings, cards
-        display: ['"Outfit"', '"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
-        heading: ['"Outfit"', '"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
-        'card-heading': ['"Outfit"', '"Space Grotesk"', 'sans-serif'],
+        /* Logo */
+        logo: ['"Ethnocentric"', '"Orbitron"', 'sans-serif'],
+        ethnocentric: ['"Ethnocentric"', '"Orbitron"', 'sans-serif'],
 
-        // Hero Background & Brand Logo — Bebas Neue
-        logo:    ['"Bebas Neue"', 'sans-serif'],
-        hero:    ['"Bebas Neue"', 'sans-serif'],
+        /* Navigation */
+        nav: ['"Orbitron"', 'sans-serif'],
+        'font-nav': ['"Orbitron"', 'sans-serif'],
+        orbitron: ['"Orbitron"', 'sans-serif'],
 
-        // UI Default — Inter: body text, inputs, navigation
-        sans:          ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
-        nav:           ['Inter', 'sans-serif'],
-        button:        ['Inter', 'sans-serif'],
-        card:          ['Inter', 'sans-serif'],
-        price:         ['Inter', 'sans-serif'],
-        mono:          ['Inter', 'sans-serif'],
-        tech:          ['Inter', 'sans-serif'],
+        /* Card Headings & Section Headings */
+        'card-heading': ['"Oxanium"', 'sans-serif'],
+        heading: ['"Oxanium"', 'sans-serif'],
+        display: ['"Oxanium"', '"Orbitron"', 'sans-serif'],
+        oxanium: ['"Oxanium"', 'sans-serif'],
 
-        // Labels — Space Grotesk: chips, badges, small labels
+        /* Prices */
+        price: ['"Oxanium"', 'sans-serif'],
+
+        /* Small labels */
         'small-label': ['"Space Grotesk"', 'sans-serif'],
         label:         ['"Space Grotesk"', 'sans-serif'],
         space:         ['"Space Grotesk"', 'sans-serif'],
 
-        // Legacy aliases
-        rajdhani:    ['Inter', 'sans-serif'],
-        orbitron:    ['Inter', 'sans-serif'],
-        chakra:      ['Inter', 'sans-serif'],
-        oxanium:     ['Inter', 'sans-serif'],
-        btn:         ['Inter', 'sans-serif'],
-        subheading:  ['Inter', 'sans-serif'],
-        'font-nav':  ['Inter', 'sans-serif'],
+        /* Buttons */
+        button: ['"Oxanium"', 'sans-serif'],
+        btn:    ['"Oxanium"', 'sans-serif'],
+
+        /* Hero Background Title */
+        hero: ['"Bebas Neue"', 'sans-serif'],
+
+        /* UI Default — Inter: body text, inputs */
+        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        card: ['Inter', 'sans-serif'],
+        mono: ['Inter', 'sans-serif'],
+        tech: ['"Orbitron"', 'sans-serif'],
+
+        /* Legacy aliases */
+        rajdhani:   ['"Oxanium"', 'sans-serif'],
+        chakra:     ['"Oxanium"', 'sans-serif'],
+        subheading: ['"Oxanium"', 'sans-serif'],
       },
       boxShadow: {
         // Premium elevation shadows (no neon)
