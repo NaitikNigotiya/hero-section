@@ -41,41 +41,43 @@ export default {
         ethnocentric: ['"Ethnocentric"', '"Orbitron"', 'sans-serif'],
 
         /* Navigation */
-        nav: ['"Orbitron"', 'sans-serif'],
-        'font-nav': ['"Orbitron"', 'sans-serif'],
+        nav: ['"Orbitron"', '"Rajdhani"', 'sans-serif'],
+        'font-nav': ['"Orbitron"', '"Rajdhani"', 'sans-serif'],
         orbitron: ['"Orbitron"', 'sans-serif'],
+        rajdhani: ['"Rajdhani"', '"Oxanium"', 'sans-serif'],
 
-        /* Card Headings & Section Headings */
-        'card-heading': ['"Oxanium"', 'sans-serif'],
-        heading: ['"Oxanium"', 'sans-serif'],
-        display: ['"Oxanium"', '"Orbitron"', 'sans-serif'],
+        /* Display & Headings */
+        display: ['"Orbitron"', '"Russo One"', '"Oxanium"', 'sans-serif'],
+        hero: ['"Russo One"', '"Orbitron"', 'sans-serif'],
+        'card-heading': ['"Oxanium"', '"Orbitron"', 'sans-serif'],
+        heading: ['"Oxanium"', '"Orbitron"', 'sans-serif'],
         oxanium: ['"Oxanium"', 'sans-serif'],
+        subheading: ['"Oxanium"', '"Rajdhani"', 'sans-serif'],
 
-        /* Prices */
-        price: ['"Oxanium"', 'sans-serif'],
+        /* Prices, Ratings & Stats */
+        price: ['"Chakra Petch"', '"Oxanium"', 'sans-serif'],
+        chakra: ['"Chakra Petch"', '"Oxanium"', 'sans-serif'],
+        stats: ['"Chakra Petch"', '"Orbitron"', 'sans-serif'],
 
-        /* Small labels */
-        'small-label': ['"Space Grotesk"', 'sans-serif'],
-        label:         ['"Space Grotesk"', 'sans-serif'],
+        /* Micro Labels & Tactical HUD */
+        'small-label': ['"Share Tech Mono"', '"Space Grotesk"', 'monospace'],
+        label:         ['"Share Tech Mono"', '"Space Grotesk"', 'monospace'],
         space:         ['"Space Grotesk"', 'sans-serif'],
+        mono:          ['"Share Tech Mono"', 'monospace'],
+        tech:          ['"Share Tech Mono"', '"Rajdhani"', 'monospace'],
 
-        /* Buttons */
-        button: ['"Oxanium"', 'sans-serif'],
-        btn:    ['"Oxanium"', 'sans-serif'],
+        /* Arcade & Retro Badges */
+        arcade: ['"Press Start 2P"', 'monospace'],
+        pixel:  ['"Press Start 2P"', 'monospace'],
 
-        /* Hero Background Title */
-        hero: ['"Bebas Neue"', 'sans-serif'],
+        /* Buttons & Actions */
+        button: ['"Rajdhani"', '"Oxanium"', 'sans-serif'],
+        btn:    ['"Rajdhani"', '"Oxanium"', 'sans-serif'],
 
-        /* UI Default — Inter: body text, inputs */
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
-        card: ['Inter', 'sans-serif'],
-        mono: ['Inter', 'sans-serif'],
-        tech: ['"Orbitron"', 'sans-serif'],
-
-        /* Legacy aliases */
-        rajdhani:   ['"Oxanium"', 'sans-serif'],
-        chakra:     ['"Oxanium"', 'sans-serif'],
-        subheading: ['"Oxanium"', 'sans-serif'],
+        /* Gaming UI Default — Exo 2 & Rajdhani (Futuristic Gaming Font) */
+        sans: ['"Exo 2"', '"Rajdhani"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        card: ['"Exo 2"', 'sans-serif'],
+        body: ['"Exo 2"', 'sans-serif'],
       },
       boxShadow: {
         // Premium elevation shadows (no neon)
