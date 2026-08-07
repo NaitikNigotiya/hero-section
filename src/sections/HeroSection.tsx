@@ -20,7 +20,7 @@ export const HeroSection: React.FC = () => {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FF3D6E]/10 border border-[#FF3D6E]/30 text-[11px] font-small-label text-[#FF3D6E] uppercase tracking-[0.18em]"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FF3D6E]/10 border border-[#FF3D6E]/30 text-[11px] font-caption text-[#FF3D6E] uppercase tracking-[0.08em]"
         >
           <span className="w-1 h-1 rounded-full bg-[#FF3D6E]" />
           <span className="font-logo text-white">CYBERZONE</span>
@@ -42,9 +42,9 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="font-logo font-black tracking-tighter text-[#F5F5FA]/65 leading-none uppercase text-center whitespace-nowrap cursor-default select-none"
+            className="font-hero font-normal tracking-[0.02em] text-[#F5F5FA]/65 leading-none uppercase text-center whitespace-nowrap cursor-default select-none"
             style={{
-              fontSize: "clamp(3.5rem, 14vw, 11.5rem)",
+              fontSize: "clamp(2rem, 10vw, 8.8rem)",
               filter: "blur(0.8px)",
               maskImage: "radial-gradient(ellipse 92% 92% at 50% 50%, black 55%, transparent 100%)",
               WebkitMaskImage: "radial-gradient(ellipse 92% 92% at 50% 50%, black 55%, transparent 100%)",

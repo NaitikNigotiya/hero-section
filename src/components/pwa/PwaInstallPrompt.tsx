@@ -43,7 +43,7 @@ export const PwaInstallPrompt: React.FC = () => {
           initial={{ opacity: 0, y: 50, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 50, scale: 0.9 }}
-          className="fixed bottom-6 right-6 z-50 max-w-sm w-full p-5 rounded-2xl bg-[#121218]/95 border border-[#FF2E63]/40 shadow-[0_0_35px_rgba(255,46,99,0.35)] backdrop-blur-2xl"
+          className="fixed bottom-6 right-6 z-50 max-w-sm w-full p-5 rounded-2xl bg-[#111115] border border-white/[.12] shadow-xl backdrop-blur-xl"
         >
           <button
             onClick={handleDismiss}
@@ -53,18 +53,18 @@ export const PwaInstallPrompt: React.FC = () => {
           </button>
 
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-[#FF2E63]/20 border border-[#FF2E63] flex items-center justify-center text-[#FF2E63] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#FF3D6E]/10 border border-[#FF3D6E]/30 flex items-center justify-center text-[#FF3D6E] shrink-0">
               <Download className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-tech text-[#00E5FF] uppercase">
+              <div className="flex items-center gap-1.5 text-xs font-tech text-[#00F0FF] uppercase font-bold tracking-wider">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>PWA INSTALLABLE</span>
               </div>
-              <h4 className="font-display font-black text-base text-[#F5F5FA] uppercase tracking-wide mt-0.5">
+              <h4 className="font-display font-black text-lg text-white uppercase tracking-wide mt-0.5">
                 Install CyberZone App
               </h4>
-              <p className="text-xs text-[#8B8B9A] mt-1 leading-relaxed">
+              <p className="text-xs text-[#A1A1A1] font-sans mt-1 leading-relaxed">
                 Add CyberZone to your home screen for instantaneous offline access & quick rig booking.
               </p>
             </div>

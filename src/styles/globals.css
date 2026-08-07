@@ -28,17 +28,13 @@
   /* Transitions */
   --ease-out: cubic-bezier(.22,.61,.36,1);
 
-  /* Gaming Font Families */
+  /* Cyberpunk / Sci-Fi Global Typography Variables */
+  --font-hero:    'Michroma', sans-serif;       /* big hero titles only */
+  --font-heading: 'Orbitron', sans-serif;    /* section headers, card titles */
+  --font-label:   'Electrolize', sans-serif;   /* nav links, buttons, tags, station labels */
+  --font-caption: 'Jura', sans-serif;        /* small uppercase sublabels, meta text */
+  --font-body:    'Inter', sans-serif;          /* paragraphs, descriptions, form fields */
   --font-logo:    'Ethnocentric', 'Orbitron', sans-serif;
-  --font-display: 'Orbitron', 'Russo One', 'Oxanium', sans-serif;
-  --font-heading: 'Oxanium', 'Orbitron', sans-serif;
-  --font-nav:     'Orbitron', 'Rajdhani', sans-serif;
-  --font-card:    'Oxanium', 'Rajdhani', sans-serif;
-  --font-price:   'Chakra Petch', 'Oxanium', sans-serif;
-  --font-btn:     'Rajdhani', 'Oxanium', sans-serif;
-  --font-label:   'Share Tech Mono', 'Space Grotesk', monospace;
-  --font-arcade:  'Press Start 2P', monospace;
-  --font-ui:      'Exo 2', 'Rajdhani', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* ─── Concentric Ripple Loader ────────────────────────────────────────────── */
@@ -163,27 +159,30 @@
   body {
     background-color: var(--bg);
     color: var(--text-primary);
-    font-family: var(--font-ui);
+    font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.6;
     overflow-x: hidden;
   }
 
-  /* GPU acceleration */
-  .gpu-layer,
-  .gpu-accelerate {
-    will-change: transform;
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
-    perspective: 1000px;
+  /* ── Hero Main Title — Michroma (Weight 400, Letter Spacing 0.02em, Never below 24px) ── */
+  .font-hero,
+  .font-michroma {
+    font-family: var(--font-hero);
+    font-weight: 400;
+    letter-spacing: 0.02em;
   }
 
-  /* ── Display / Hero Titles — Orbitron / Russo One ─────── */
-  .font-display {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    line-height: 1.02;
+  /* ── H1/H2 Section Headers & Card Titles — Orbitron (Weight 700-900) ──── */
+  h1, h2, h3, h4, h5, h6,
+  .font-display,
+  .font-heading,
+  .font-card-heading,
+  .font-orbitron,
+  .font-oxanium {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
   }
 
@@ -194,87 +193,38 @@
     text-transform: uppercase;
   }
 
-  .font-heading,
-  .font-card-heading,
-  .font-oxanium {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
-
-  /* ── Navigation — Orbitron / Rajdhani ───────────────── */
+  /* ── Nav Bar Links, Buttons, Tags, Station Labels — Electrolize (Uppercase, Letter Spacing 0.05em) ──── */
   .font-nav,
-  .font-orbitron {
-    font-family: var(--font-nav);
-    font-weight: 600;
-    font-size: 0.875rem; /* 14px */
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  /* ── Buttons / Action CTAs — Rajdhani / Oxanium ─────── */
   .font-button,
   .font-btn,
-  .font-rajdhani {
-    font-family: var(--font-btn);
-    font-weight: 700;
-    font-size: 0.9375rem; /* 15px */
+  .font-label,
+  .font-electrolize,
+  .font-tech,
+  .font-mono {
+    font-family: var(--font-label);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── Small Sublabels, Specs, Meta Text — Jura (Uppercase, Letter Spacing 0.08em, 11-13px) ──── */
+  .font-caption,
+  .font-small-label,
+  .font-jura {
+    font-family: var(--font-caption);
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  /* ── Cards & Subheadings ────────────────────────────── */
-  .font-card,
-  .font-subheading {
-    font-family: var(--font-card);
-    font-weight: 600;
-  }
-
-  /* ── Prices & High-Impact Stats — Chakra Petch ─────── */
-  .font-price,
-  .font-stats,
-  .font-chakra {
-    font-family: var(--font-price);
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-
-  /* ── Tactical HUD Labels & Specs — Share Tech Mono ─── */
-  .font-small-label,
-  .font-label,
-  .font-tech,
-  .font-mono {
-    font-family: var(--font-label);
-    font-weight: 600;
-    font-size: 0.75rem; /* 12px */
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  /* ── Retro Arcade Accents — Press Start 2P ────────── */
-  .font-arcade,
-  .font-pixel {
-    font-family: var(--font-arcade);
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-  }
-
-  /* ── Gaming UI Body & Paragraphs — Exo 2 ───────────── */
+  /* ── Body Copy, Descriptions, Form Fields — Inter ────── */
   .font-body,
-  .font-sans {
-    font-family: var(--font-ui);
-    font-size: 1.0625rem; /* 17px */
+  .font-sans,
+  .font-inter,
+  p, input, select, textarea {
+    font-family: var(--font-body);
     font-weight: 400;
-    line-height: 1.65;
-    color: #B5B5B5;
-  }
-
-  .font-caption {
-    font-family: var(--font-ui);
-    font-size: 0.875rem; /* 14px */
-    font-weight: 500;
-    color: #888888;
+    letter-spacing: 0em;
   }
 }
 
@@ -287,13 +237,25 @@
     linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
 }
 
-/* Text glow — disabled (no-op, kept for class compatibility) */
-.text-glow-pink  { /* removed */ }
-.text-glow-purple { /* removed */ }
-.text-stroke-cyber { /* removed */ }
+/* ─── Clean UI Styling (No Neon Glows) ─────────────────────────────────── */
+.text-glow-pink  { text-shadow: none !important; }
+.text-glow-cyan  { text-shadow: none !important; }
+.text-glow-purple { text-shadow: none !important; }
+.text-glow-amber { text-shadow: none !important; }
+.text-glow-white { text-shadow: none !important; }
 
-/* Glitch — disabled */
-.glitch-hover:hover { /* removed */ }
+.text-stroke-cyber { -webkit-text-stroke: none; filter: none; }
+.text-stroke-cyan  { -webkit-text-stroke: none; filter: none; }
+
+.shadow-neon-pink   { box-shadow: none !important; }
+.shadow-neon-cyan   { box-shadow: none !important; }
+.shadow-neon-purple { box-shadow: none !important; }
+
+.border-neon-pink   { border-color: rgba(255, 61, 110, 0.4); box-shadow: none !important; }
+.border-neon-cyan   { border-color: rgba(0, 240, 255, 0.4); box-shadow: none !important; }
+.border-neon-purple { border-color: rgba(157, 78, 221, 0.4); box-shadow: none !important; }
+
+.glitch-hover:hover { text-shadow: none !important; }
 
 /* Vertical Text Utility */
 .writing-mode-vertical {

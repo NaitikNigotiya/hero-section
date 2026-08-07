@@ -118,7 +118,7 @@ export const InsideArenaSection: React.FC<InsideArenaSectionProps> = ({
           </div>
 
           {/* Section Heading */}
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#F5F5F5] leading-[0.95] tracking-[-0.01em]">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#F5F5F5] leading-[0.98] tracking-[0.02em]">
             Inside <span className="font-logo">CyberZone</span> Arena
           </h2>
 

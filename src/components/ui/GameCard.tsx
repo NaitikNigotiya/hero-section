@@ -70,12 +70,12 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onClick }) => {
 
       {/* ── 3. Base Title Overlay ── */}
       <div className="relative z-10 p-4 mt-auto w-full group-hover:opacity-0 sm:group-hover:opacity-0 transition-opacity duration-200">
-        <h3 className="font-card font-bold text-sm sm:text-base text-white line-clamp-2">
+        <h3 className="font-card-heading font-semibold text-sm sm:text-base text-white line-clamp-2">
           {game.name}
         </h3>
-        <div className="flex items-center justify-between text-[11px] font-small-label text-[#737373] mt-1.5">
+        <div className="flex items-center justify-between text-[11px] font-caption text-[#737373] mt-1.5">
           <span>{releaseYear}</span>
-          <span className="text-[#A1A1A1] flex items-center gap-1">
+          <span className="text-[#A1A1A1] flex items-center gap-1 font-caption">
             Details <ArrowRight className="w-3 h-3" />
           </span>
         </div>
@@ -86,24 +86,24 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onClick }) => {
 
         {/* Top Section */}
         <div>
-          <div className="flex items-center justify-between text-xs font-small-label mb-3">
+          <div className="flex items-center justify-between text-xs font-caption mb-3">
             <span className="px-2.5 py-0.5 rounded bg-white/[.07] text-[#A1A1A1] border border-white/[.08]">
               {releaseYear}
             </span>
-            <div className="flex items-center gap-1 text-[#A1A1A1]">
+            <div className="flex items-center gap-1 text-[#A1A1A1] font-caption">
               <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
               <span>{starRating > 0 ? `${starRating} / 5` : '—'}</span>
             </div>
           </div>
 
-          <h3 className="font-card font-bold text-base text-white line-clamp-2">
+          <h3 className="font-card-heading font-semibold text-base text-white line-clamp-2">
             {game.name}
           </h3>
 
           {/* Genre Chips */}
           <div className="flex flex-wrap gap-1.5 mt-3">
             {game.genres?.slice(0, 3).map((g) => (
-              <span key={g.id} className="px-2 py-0.5 rounded bg-white/[.06] border border-white/[.08] text-[10px] font-small-label text-[#737373]">
+              <span key={g.id} className="px-2 py-0.5 rounded bg-white/[.06] border border-white/[.08] text-[10px] font-caption text-[#737373]">
                 {g.name}
               </span>
             ))}

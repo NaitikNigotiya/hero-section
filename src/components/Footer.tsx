@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
             </span>
           </Link>
 
-          <p className="text-xs text-[#737373] font-sans leading-relaxed">
+          <p className="text-xs text-[#737373] font-body leading-relaxed">
             Premier esports lounge with RTX 4080 rigs, 240Hz monitors, PS5 lounge, VR arenas &amp; artisan snacks.
           </p>
 
@@ -43,10 +43,10 @@ export const Footer: React.FC = () => {
 
         {/* Column 2: Quick Links */}
         <div className="flex flex-col gap-3">
-          <h4 className="font-card font-semibold text-sm text-[#F5F5F5] mb-2">
+          <h4 className="font-label font-semibold text-sm text-[#F5F5F5] uppercase tracking-[0.05em] mb-2">
             Quick navigation
           </h4>
-          <div className="grid grid-cols-2 gap-2 text-xs text-[#737373] font-sans">
+          <div className="grid grid-cols-2 gap-2 text-xs text-[#737373] font-body">
             <Link to="/" className="hover:text-[#F5F5F5] transition-colors">Home</Link>
             <Link to="/games" className="hover:text-[#F5F5F5] transition-colors">Game library</Link>
             <Link to="/stations" className="hover:text-[#F5F5F5] transition-colors">Stations</Link>
@@ -57,8 +57,8 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Column 3: Hours & Address */}
-        <div className="flex flex-col gap-3 text-xs text-[#737373]">
-          <h4 className="font-card font-semibold text-sm text-[#F5F5F5] mb-2">
+        <div className="flex flex-col gap-3 text-xs text-[#737373] font-body">
+          <h4 className="font-label font-semibold text-sm text-[#F5F5F5] uppercase tracking-[0.05em] mb-2">
             Location &amp; hours
           </h4>
 
@@ -81,7 +81,7 @@ export const Footer: React.FC = () => {
 
       {/* Bottom bar */}
       <div className="max-w-7xl mx-auto pt-8 border-t border-white/[.08] flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-xs text-[#737373] font-sans text-center sm:text-left">
+        <p className="text-xs text-[#737373] font-body text-center sm:text-left">
           © 2026 CyberZone Gaming Café. All rights reserved. Designed by{' '}
           <a
             href="https://github.com/NaitikNigotiya"

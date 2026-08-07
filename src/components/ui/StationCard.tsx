@@ -65,16 +65,16 @@ export const StationCard: React.FC<StationCardProps> = ({ station }) => {
             {station.price}
           </span>
         </div>
-        <h3 className="font-card font-bold text-lg text-[#F5F5F5] transition-colors leading-snug">
+        <h3 className="font-card-heading font-bold text-lg text-[#F5F5F5] transition-colors leading-snug">
           {station.title}
         </h3>
-        <p className="text-xs text-[#737373] mt-2 leading-relaxed font-sans">
+        <p className="text-xs text-[#737373] mt-2 leading-relaxed font-body">
           {station.shortDescription}
         </p>
       </div>
 
       <div className="mt-5 pt-4 border-t border-white/[.08] flex items-center justify-between text-xs">
-        <span className="font-small-label text-[#9D4EDD] tracking-[0.12em]">{station.availability}</span>
+        <span className="font-caption text-[11px] text-[#9D4EDD] uppercase tracking-[0.08em]">{station.availability}</span>
         <Link
           to={bookTarget}
           onClick={handleBookClick}

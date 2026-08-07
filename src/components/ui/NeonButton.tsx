@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, HTMLMotionProps } from 'framer-motion';
 
 export interface NeonButtonProps extends HTMLMotionProps<'button'> {
-  variant?: 'primary' | 'outline' | 'ghost';
+  variant?: 'primary' | 'cyan' | 'purple' | 'outline' | 'ghost';
   children: React.ReactNode;
   className?: string;
   icon?: React.ReactNode;
@@ -26,13 +26,19 @@ export const NeonButton: React.FC<NeonButtonProps> = ({
 
   if (variant === 'primary') {
     variantClasses =
-      'bg-[#FF3D6E] text-white hover:brightness-110 active:brightness-95 shadow-[0_4px_20px_rgba(255,61,110,0.22)]';
+      'bg-[#FF3D6E] text-white hover:brightness-110 active:brightness-95 shadow-md border border-[#FF3D6E]/30';
+  } else if (variant === 'cyan') {
+    variantClasses =
+      'bg-[#00F0FF] text-[#090909] font-bold hover:brightness-110 active:brightness-95 shadow-md border border-[#00F0FF]/30';
+  } else if (variant === 'purple') {
+    variantClasses =
+      'bg-[#9D4EDD] text-white hover:brightness-110 active:brightness-95 shadow-md border border-[#9D4EDD]/30';
   } else if (variant === 'outline') {
     variantClasses =
-      'bg-transparent text-[#F5F5F5] border border-white/[.14] hover:border-white/[.28] hover:bg-white/[.04] active:bg-white/[.02]';
+      'bg-transparent text-[#F5F5F5] border border-white/20 hover:border-white/40 hover:bg-white/5';
   } else {
     variantClasses =
-      'bg-transparent text-[#A1A1A1] hover:text-[#F5F5F5] hover:bg-white/[.04]';
+      'bg-transparent text-[#A1A1A1] hover:text-[#F5F5F5] hover:bg-white/5';
   }
 
   if (asAnchor && href) {

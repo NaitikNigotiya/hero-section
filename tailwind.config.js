@@ -26,68 +26,61 @@ export default {
         'text-secondary': '#A1A1A1',
         'text-muted':     '#737373',
 
-        // Single accent
+        // Accents
         'accent':   '#FF3D6E',  // rose-pink — primary CTAs
         'accent-2': '#9D4EDD',  // purple — badges, secondary labels
         'accent-amber': '#F59E0B', // amber — ratings
+        'accent-cyan':  '#00F0FF', // electric cyan neon
 
         // Borders
         'border-subtle': 'rgba(255,255,255,0.08)',
         'border-hover':  'rgba(255,255,255,0.18)',
       },
       fontFamily: {
-        /* Logo */
-        logo: ['"Ethnocentric"', '"Orbitron"', 'sans-serif'],
-        ethnocentric: ['"Ethnocentric"', '"Orbitron"', 'sans-serif'],
+        /* CSS Variable Font Tier Mapping */
+        hero:        ['var(--font-hero)', '"Michroma"', 'sans-serif'],
+        michroma:    ['var(--font-hero)', '"Michroma"', 'sans-serif'],
 
-        /* Navigation */
-        nav: ['"Orbitron"', '"Rajdhani"', 'sans-serif'],
-        'font-nav': ['"Orbitron"', '"Rajdhani"', 'sans-serif'],
-        orbitron: ['"Orbitron"', 'sans-serif'],
-        rajdhani: ['"Rajdhani"', '"Oxanium"', 'sans-serif'],
+        heading:     ['var(--font-heading)', '"Orbitron"', 'sans-serif'],
+        display:     ['var(--font-heading)', '"Orbitron"', 'sans-serif'],
+        'card-heading': ['var(--font-heading)', '"Orbitron"', 'sans-serif'],
+        orbitron:    ['var(--font-heading)', '"Orbitron"', 'sans-serif'],
+        oxanium:     ['var(--font-heading)', '"Orbitron"', 'sans-serif'],
+        subheading:  ['var(--font-heading)', '"Orbitron"', 'sans-serif'],
 
-        /* Display & Headings */
-        display: ['"Orbitron"', '"Russo One"', '"Oxanium"', 'sans-serif'],
-        hero: ['"Russo One"', '"Orbitron"', 'sans-serif'],
-        'card-heading': ['"Oxanium"', '"Orbitron"', 'sans-serif'],
-        heading: ['"Oxanium"', '"Orbitron"', 'sans-serif'],
-        oxanium: ['"Oxanium"', 'sans-serif'],
-        subheading: ['"Oxanium"', '"Rajdhani"', 'sans-serif'],
+        label:       ['var(--font-label)', '"Electrolize"', 'sans-serif'],
+        nav:         ['var(--font-label)', '"Electrolize"', 'sans-serif'],
+        'font-nav':  ['var(--font-label)', '"Electrolize"', 'sans-serif'],
+        button:      ['var(--font-label)', '"Electrolize"', 'sans-serif'],
+        btn:         ['var(--font-label)', '"Electrolize"', 'sans-serif'],
+        electrolize: ['var(--font-label)', '"Electrolize"', 'sans-serif'],
+        tech:        ['var(--font-label)', '"Electrolize"', 'sans-serif'],
+        mono:        ['var(--font-label)', '"Electrolize"', 'sans-serif'],
 
-        /* Prices, Ratings & Stats */
-        price: ['"Chakra Petch"', '"Oxanium"', 'sans-serif'],
-        chakra: ['"Chakra Petch"', '"Oxanium"', 'sans-serif'],
-        stats: ['"Chakra Petch"', '"Orbitron"', 'sans-serif'],
+        caption:     ['var(--font-caption)', '"Jura"', 'sans-serif'],
+        'small-label': ['var(--font-caption)', '"Jura"', 'sans-serif'],
+        jura:        ['var(--font-caption)', '"Jura"', 'sans-serif'],
+        space:       ['var(--font-caption)', '"Jura"', 'sans-serif'],
 
-        /* Micro Labels & Tactical HUD */
-        'small-label': ['"Share Tech Mono"', '"Space Grotesk"', 'monospace'],
-        label:         ['"Share Tech Mono"', '"Space Grotesk"', 'monospace'],
-        space:         ['"Space Grotesk"', 'sans-serif'],
-        mono:          ['"Share Tech Mono"', 'monospace'],
-        tech:          ['"Share Tech Mono"', '"Rajdhani"', 'monospace'],
+        body:        ['var(--font-body)', '"Inter"', 'sans-serif'],
+        sans:        ['var(--font-body)', '"Inter"', 'sans-serif'],
+        card:        ['var(--font-body)', '"Inter"', 'sans-serif'],
+        inter:       ['var(--font-body)', '"Inter"', 'sans-serif'],
+        price:       ['var(--font-heading)', '"Orbitron"', 'sans-serif'],
 
-        /* Arcade & Retro Badges */
-        arcade: ['"Press Start 2P"', 'monospace'],
-        pixel:  ['"Press Start 2P"', 'monospace'],
-
-        /* Buttons & Actions */
-        button: ['"Rajdhani"', '"Oxanium"', 'sans-serif'],
-        btn:    ['"Rajdhani"', '"Oxanium"', 'sans-serif'],
-
-        /* Gaming UI Default — Exo 2 & Rajdhani (Futuristic Gaming Font) */
-        sans: ['"Exo 2"', '"Rajdhani"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
-        card: ['"Exo 2"', 'sans-serif'],
-        body: ['"Exo 2"', 'sans-serif'],
+        /* Brand Logo */
+        logo:        ['"Ethnocentric"', 'var(--font-heading)', 'sans-serif'],
+        ethnocentric: ['"Ethnocentric"', 'var(--font-heading)', 'sans-serif'],
       },
       boxShadow: {
-        // Premium elevation shadows (no neon)
+        // Clean subtle elevation shadows (no neon glows)
         'sm':  '0 2px 8px rgba(0,0,0,0.25)',
         'md':  '0 4px 16px rgba(0,0,0,0.30)',
         'lg':  '0 8px 30px rgba(0,0,0,0.35)',
         'xl':  '0 16px 48px rgba(0,0,0,0.45)',
         'card': '0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25)',
         'card-hover': '0 4px 12px rgba(0,0,0,0.35), 0 16px 40px rgba(0,0,0,0.35)',
-        'accent': '0 4px 20px rgba(255,61,110,0.25)',
+        'accent': '0 4px 16px rgba(0,0,0,0.3)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
