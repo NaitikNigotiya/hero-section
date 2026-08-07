@@ -36,17 +36,20 @@ export default {
         'border-hover':  'rgba(255,255,255,0.18)',
       },
       fontFamily: {
-        // Display — Bebas Neue: hero titles, section headings, brand logo
-        display: ['"Bebas Neue"', 'sans-serif'],
-        logo:    ['"Bebas Neue"', 'sans-serif'],
-        heading: ['"Bebas Neue"', 'sans-serif'],
+        // Display & Headings — Outfit / Space Grotesk: section titles, headings, cards
+        display: ['"Outfit"', '"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+        heading: ['"Outfit"', '"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+        'card-heading': ['"Outfit"', '"Space Grotesk"', 'sans-serif'],
 
-        // UI Default — Inter: everything else
+        // Hero Background & Brand Logo — Bebas Neue
+        logo:    ['"Bebas Neue"', 'sans-serif'],
+        hero:    ['"Bebas Neue"', 'sans-serif'],
+
+        // UI Default — Inter: body text, inputs, navigation
         sans:          ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
         nav:           ['Inter', 'sans-serif'],
         button:        ['Inter', 'sans-serif'],
         card:          ['Inter', 'sans-serif'],
-        'card-heading': ['Inter', 'sans-serif'],
         price:         ['Inter', 'sans-serif'],
         mono:          ['Inter', 'sans-serif'],
         tech:          ['Inter', 'sans-serif'],
@@ -56,7 +59,7 @@ export default {
         label:         ['"Space Grotesk"', 'sans-serif'],
         space:         ['"Space Grotesk"', 'sans-serif'],
 
-        // Legacy aliases — point everything to Inter so no class breaks
+        // Legacy aliases
         rajdhani:    ['Inter', 'sans-serif'],
         orbitron:    ['Inter', 'sans-serif'],
         chakra:      ['Inter', 'sans-serif'],

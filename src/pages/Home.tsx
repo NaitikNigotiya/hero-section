@@ -154,7 +154,7 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-black tracking-tighter text-white/65 leading-none uppercase text-center whitespace-nowrap absolute"
+              className="font-logo font-black tracking-tighter text-white/65 leading-none uppercase text-center whitespace-nowrap absolute"
               style={{
                 fontSize: "clamp(3rem, 22vw, 6rem)",
                 filter: "blur(0.8px)",
@@ -235,7 +235,7 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-black tracking-tighter text-white/65 leading-none uppercase text-center whitespace-nowrap cursor-default select-none"
+              className="font-logo font-black tracking-tighter text-white/65 leading-none uppercase text-center whitespace-nowrap cursor-default select-none"
               style={{
                 fontSize: "clamp(3.5rem, 14vw, 11.5rem)",
                 filter: "blur(0.8px)",
